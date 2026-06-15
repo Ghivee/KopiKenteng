@@ -1,0 +1,849 @@
+/* =============================================================
+   KOPI KENTENG — Stylesheet
+   File: style.css
+   ============================================================= */
+
+
+/* -------------------------------------------------------------
+   1. GOOGLE FONTS IMPORT
+   ------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Manrope:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+
+/* -------------------------------------------------------------
+   2. DESIGN TOKENS (CSS Custom Properties)
+   ------------------------------------------------------------- */
+:root {
+  /* Colors — Primary */
+  --color-primary:                  #c2652a;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #e08850;
+  --color-on-primary-container:     #fbe8d8;
+  --color-primary-fixed:            #fbe8d8;
+  --color-primary-fixed-dim:        #f0a878;
+  --color-on-primary-fixed:         #401a08;
+  --color-on-primary-fixed-variant: #8a4518;
+  --color-inverse-primary:          #f0a878;
+
+  /* Colors — Secondary */
+  --color-secondary:                   #78706a;
+  --color-on-secondary:                #ffffff;
+  --color-secondary-container:         #eae2da;
+  --color-on-secondary-container:      #605850;
+  --color-secondary-fixed:             #eae2da;
+  --color-secondary-fixed-dim:         #cec6be;
+  --color-on-secondary-fixed:          #2a2420;
+  --color-on-secondary-fixed-variant:  #504840;
+
+  /* Colors — Tertiary */
+  --color-tertiary:                   #8c3c3c;
+  --color-on-tertiary:                #ffffff;
+  --color-tertiary-container:         #d47070;
+  --color-on-tertiary-container:      #3a2020;
+  --color-tertiary-fixed:             #fce0e0;
+  --color-tertiary-fixed-dim:         #e8a0a0;
+  --color-on-tertiary-fixed:          #2e1515;
+  --color-on-tertiary-fixed-variant:  #6e3030;
+
+  /* Colors — Surface */
+  --color-surface:                    #faf5ee;
+  --color-surface-dim:                #dcd6cc;
+  --color-surface-bright:             #faf5ee;
+  --color-surface-container-lowest:   #ffffff;
+  --color-surface-container-low:      #f6f0e8;
+  --color-surface-container:          #f2ece4;
+  --color-surface-container-high:     #ece6dc;
+  --color-surface-container-highest:  #e6e0d6;
+  --color-surface-variant:            #ece6dc;
+  --color-on-surface:                 #3a302a;
+  --color-on-surface-variant:         #605850;
+  --color-inverse-surface:            #3a302a;
+  --color-inverse-on-surface:         #faf5ee;
+
+  /* Colors — Background & Outline */
+  --color-background:       #faf5ee;
+  --color-on-background:    #3a302a;
+  --color-outline:          #9a9088;
+  --color-outline-variant:  #d8d0c8;
+  --color-surface-tint:     #c2652a;
+
+  /* Colors — Error */
+  --color-error:              #c0392b;
+  --color-on-error:           #ffffff;
+  --color-error-container:    #fce4e0;
+  --color-on-error-container: #7a1a10;
+
+  /* Typography */
+  --font-headline: 'EB Garamond', serif;
+  --font-display:  'EB Garamond', serif;
+  --font-body:     'Manrope', sans-serif;
+  --font-label:    'Manrope', sans-serif;
+
+  /* Border Radius */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows (reusable) */
+  --shadow-card:       0 2px 16px rgba(58, 48, 42, 0.04);
+  --shadow-card-hover: 0 8px 32px rgba(58, 48, 42, 0.08);
+  --shadow-cta:        0 4px 20px rgba(194, 101, 42, 0.3);
+  --shadow-fab:        0 4px 24px rgba(194, 101, 42, 0.4);
+
+  /* Translucent colors (reusable) */
+  --color-outline-variant-30:  color-mix(in srgb, var(--color-outline-variant) 30%, transparent);
+  --color-outline-variant-40:  color-mix(in srgb, var(--color-outline-variant) 40%, transparent);
+  --color-outline-variant-50:  color-mix(in srgb, var(--color-outline-variant) 50%, transparent);
+  --color-outline-variant-20:  color-mix(in srgb, var(--color-outline-variant) 20%, transparent);
+  --color-primary-30:          color-mix(in srgb, var(--color-primary) 30%, transparent);
+  --color-primary-50:          color-mix(in srgb, var(--color-primary) 50%, transparent);
+  --color-surface-90:          color-mix(in srgb, var(--color-surface) 90%, transparent);
+  --color-surface-cth-50:      color-mix(in srgb, var(--color-surface-container-highest) 50%, transparent);
+}
+
+
+/* -------------------------------------------------------------
+   3. RESET & BASE STYLES
+   ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+
+/* -------------------------------------------------------------
+   4. ANIMATIONS
+   ------------------------------------------------------------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-in-out forwards;
+  animation-play-state: paused; /* Dijalankan oleh JS saat elemen masuk viewport */
+}
+
+/* Staggered animation delays untuk elemen berurutan */
+.fade-in--delay-1 { animation-delay: 0.1s; }
+.fade-in--delay-2 { animation-delay: 0.2s; }
+
+
+/* -------------------------------------------------------------
+   5. SHARED / REUSABLE COMPONENTS
+   ------------------------------------------------------------- */
+
+/* Shared section heading */
+.section-eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-primary);
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-on-surface);
+  margin-bottom: 2rem;
+}
+
+.section-divider {
+  width: 6rem;
+  height: 1px;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+  background-color: var(--color-primary-30);
+}
+
+/* Outline button (dipakai di product card) */
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-outline .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+
+/* -------------------------------------------------------------
+   6. HEADER / TOP APP BAR
+   ------------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: var(--color-surface-90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-outline-variant-30);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease-in-out;
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 1rem 1.5rem;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary);
+}
+
+.header__logo img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.header__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.header__icon-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-cth-50);
+}
+
+.header__icon-btn .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+
+/* -------------------------------------------------------------
+   7. MAIN — offset untuk fixed header
+   ------------------------------------------------------------- */
+main {
+  flex-grow: 1;
+  padding-top: 72px;
+}
+
+@media (min-width: 768px) {
+  main {
+    padding-top: 80px;
+  }
+}
+
+
+/* -------------------------------------------------------------
+   8. HERO SECTION
+   ------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 85vh;
+  padding-bottom: 6rem;
+  padding-inline: 1.5rem;
+  background-color: var(--color-surface-container-highest);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-inverse-surface) 80%, transparent) 0%,
+    color-mix(in srgb, var(--color-inverse-surface) 30%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 10;
+  max-width: 56rem;
+  animation-delay: 0.2s;
+}
+
+.hero__title {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-surface-container-lowest);
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--color-primary-fixed-dim);
+}
+
+.hero__subtitle {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: var(--color-surface-container-low);
+  opacity: 0.9;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-on-primary);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: var(--shadow-cta);
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.hero__cta:hover {
+  background-color: var(--color-on-primary-fixed-variant);
+}
+
+.hero__cta:active {
+  transform: scale(0.95);
+}
+
+.hero__cta .material-symbols-outlined {
+  transition: transform 0.2s;
+}
+
+.hero__cta:hover .material-symbols-outlined {
+  transform: translateX(4px);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    height: 90vh;
+    padding-inline: 3rem;
+  }
+}
+
+
+/* -------------------------------------------------------------
+   9. BRAND STORY SECTION
+   ------------------------------------------------------------- */
+.brand-story {
+  padding-block: 6rem;
+  padding-inline: 1.5rem;
+  background-color: var(--color-surface);
+}
+
+.brand-story__inner {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.brand-story__text {
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--color-on-surface-variant);
+}
+
+@media (min-width: 768px) {
+  .brand-story {
+    padding-inline: 3rem;
+  }
+}
+
+
+/* -------------------------------------------------------------
+   10. CATALOG SECTION
+   ------------------------------------------------------------- */
+.catalog {
+  position: relative;
+  padding-block: 6rem;
+  padding-inline: 1.5rem;
+  background-color: var(--color-surface-container-low);
+}
+
+.catalog__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.catalog__subtitle {
+  color: var(--color-on-surface-variant);
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .catalog {
+    padding-inline: 3rem;
+  }
+
+  .catalog__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+}
+
+
+/* --- Product Card --- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant-40);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.5s ease;
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.product-card__image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 2rem;
+  background-color: var(--color-surface-container);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.product-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease-out;
+}
+
+.product-card:hover .product-card__image-wrap img {
+  transform: scale(1.05);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-surface-90);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-outline-variant-50);
+  border-radius: var(--radius-full);
+}
+
+.product-card__badge span {
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-on-surface);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-card__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-headline);
+  font-size: 1.875rem;
+  color: var(--color-on-surface);
+  transition: color 0.3s;
+}
+
+.product-card:hover .product-card__title {
+  color: var(--color-primary);
+}
+
+.product-card__desc {
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-on-surface-variant);
+}
+
+.product-card__footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-outline-variant-30);
+}
+
+@media (min-width: 768px) {
+  .product-card {
+    padding: 2rem;
+  }
+}
+
+
+/* -------------------------------------------------------------
+   11. TESTIMONIALS SECTION
+   ------------------------------------------------------------- */
+.testimonials {
+  padding-block: 6rem;
+  padding-inline: 1.5rem;
+  background-color: var(--color-surface);
+}
+
+.testimonials__header {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.testimonials__quote-icon {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  color: var(--color-primary-50);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .testimonials {
+    padding-inline: 3rem;
+  }
+
+  .testimonials__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Testimonial Card --- */
+.testimonial-card {
+  position: relative;
+  padding: 2rem;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant-20);
+  border-radius: var(--radius-lg);
+}
+
+.testimonial-card__quote {
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--color-on-surface-variant);
+}
+
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.testimonial-card__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--color-secondary-container);
+  border-radius: var(--radius-full);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.testimonial-card__name {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.testimonial-card__role {
+  font-size: 0.75rem;
+  color: var(--color-secondary);
+}
+
+
+/* -------------------------------------------------------------
+   12. FLOATING ACTION BUTTON (WhatsApp)
+   ------------------------------------------------------------- */
+.fab-whatsapp {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-fab);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.fab-whatsapp:hover {
+  background-color: var(--color-on-primary-fixed-variant);
+  transform: scale(1.1);
+}
+
+.fab-whatsapp .material-symbols-outlined {
+  font-size: 1.875rem;
+}
+
+.fab-whatsapp__ping {
+  position: absolute;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.fab-whatsapp:hover .fab-whatsapp__ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (min-width: 768px) {
+  .fab-whatsapp {
+    bottom: 2.5rem;
+    right: 2.5rem;
+  }
+}
+
+
+/* -------------------------------------------------------------
+   13. FOOTER
+   ------------------------------------------------------------- */
+.footer {
+  margin-top: auto;
+  background-color: var(--color-surface-container-lowest);
+  border-top: 1px solid var(--color-outline-variant-20);
+  color: var(--color-secondary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer__brand {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.footer__nav a {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-secondary);
+  opacity: 0.8;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.footer__nav a:hover {
+  color: var(--color-tertiary);
+  opacity: 1;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-outline-variant-50);
+  border-radius: var(--radius-full);
+  color: var(--color-secondary);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.footer__social-link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.footer__social-link .material-symbols-outlined {
+  font-size: 1.125rem;
+}
+
+.footer__copy {
+  width: 100%;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-outline-variant-20);
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .footer__nav {
+    gap: 3rem;
+  }
+}
