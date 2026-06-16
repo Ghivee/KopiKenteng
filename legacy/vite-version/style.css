@@ -1028,9 +1028,4 @@ main {
   transform: scale(0.95);
 }
 
-/* Elfsight Widget Fixes */
-div[class*="elfsight-app"] a[href*="elfsight.com"],
-div[class*="elfsight-app"] a[href*="apps.elfsight.com"] {
-  display: none !important;
-  pointer-events: none !important;
-}
+
