@@ -279,11 +279,31 @@ img {
   align-items: center;
   gap: 0.75rem;
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-primary);
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #3e2723;
+  text-shadow: 2px 2px 0 #3e2723, -1px -1px 0 #3e2723, 1px -1px 0 #3e2723, -1px 1px 0 #3e2723, 1px 1px 0 #3e2723;
+}
+
+.logo-o {
+  position: relative;
+  display: inline-block;
+}
+
+.logo-o::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 40%;
+  width: 15%;
+  height: 70%;
+  background-color: #ffffff;
+  transform: rotate(-35deg);
+  border: 1.5px solid #3e2723;
+  border-radius: 2px;
 }
 
 .header__logo img {
@@ -633,7 +653,7 @@ main {
 }
 
 .testimonials__header {
-  margin-bottom: 4rem;
+  margin-bottom: 1rem;
   text-align: center;
 }
 
@@ -788,10 +808,12 @@ main {
 
 .footer__brand {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 900;
   letter-spacing: 0.05em;
-  color: var(--color-primary);
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #3e2723;
+  text-shadow: 2px 2px 0 #3e2723, -1px -1px 0 #3e2723, 1px -1px 0 #3e2723, -1px 1px 0 #3e2723, 1px 1px 0 #3e2723;
 }
 
 .footer__nav {
@@ -1004,4 +1026,11 @@ main {
 
 .product-info__cta:active {
   transform: scale(0.95);
+}
+
+/* Elfsight Widget Fixes */
+div[class*="elfsight-app"] a[href*="elfsight.com"],
+div[class*="elfsight-app"] a[href*="apps.elfsight.com"] {
+  display: none !important;
+  pointer-events: none !important;
 }
