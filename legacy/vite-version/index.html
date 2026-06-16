@@ -13,6 +13,31 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kopikenteng.vercel.app/">
+
+  <!-- LocalBusiness JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Kopi Kenteng",
+    "description": "Kopi Kenteng menghadirkan biji kopi premium Arabica dan Robusta terbaik Nusantara.",
+    "url": "https://kopikenteng.vercel.app",
+    "telephone": "+6281559649530",
+    "email": "ghifariahmad212@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Banjarnegara",
+      "addressRegion": "Jawa Tengah",
+      "addressCountry": "ID"
+    },
+    "openingHours": "Mo-Su 09:00-17:00",
+    "sameAs": [
+      "https://instagram.com/kopikenteng"
+    ],
+    "image": "https://kopikenteng.vercel.app/assets/hero-bg.jpg"
+  }
+  </script>
+
   <title>Kopi Kenteng - Kemurnian Biji Kopi Pilihan</title>
 
   <!-- Preconnect to Google Fonts -->
@@ -55,7 +80,7 @@
 
       <!-- Logo -->
       <a href="/" class="header__logo">
-        K<span class="logo-o">O</span>PI KENTENG
+        <img src="assets/header.png" alt="Kopi Kenteng" />
       </a>
 
       <!-- Theme Toggle Button -->
@@ -240,7 +265,7 @@
   <footer class="footer">
     <div class="footer__inner">
 
-      <div class="footer__brand">K<span class="logo-o">O</span>PI KENTENG</div>
+      <div class="footer__brand"><img src="assets/header.png" alt="Kopi Kenteng" /></div>
 
       <nav aria-label="Footer navigation">
         <ul class="footer__nav">
@@ -252,8 +277,8 @@
       </nav>
 
       <div class="footer__socials">
-        <a href="#" class="footer__social-link" aria-label="Website">
-          <span class="material-symbols-outlined">public</span>
+        <a href="https://instagram.com/kopikenteng" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined">photo_camera</span>
         </a>
         <a href="mailto:ghifariahmad212@gmail.com" class="footer__social-link" aria-label="Email">
           <span class="material-symbols-outlined">mail</span>

@@ -46,6 +46,30 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
     `;
 
+    // Update page title dynamically
+    document.title = `${product.title} - Kopi Kenteng`;
+
+    // Inject Product JSON-LD schema
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": product.title,
+      "image": product.images.map(img => `https://kopikenteng.vercel.app/${img}`),
+      "description": product.description,
+      "brand": { "@type": "Brand", "name": "Kopi Kenteng" },
+      "offers": {
+        "@type": "Offer",
+        "price": product.price.replace(/[^0-9]/g, ''),
+        "priceCurrency": "IDR",
+        "availability": "https://schema.org/InStock",
+        "url": `https://kopikenteng.vercel.app/product.html?id=${product.id}`
+      }
+    };
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(script);
+
     // Init Carousel Logic
     const track = document.getElementById('carousel-track');
     const dots = document.querySelectorAll('.product-carousel__dot');

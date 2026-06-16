@@ -341,40 +341,14 @@ img {
 .header__logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.75rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #ffffff;
-  -webkit-text-stroke: 1.5px #3e2723;
-  text-shadow: 2px 2px 0 #3e2723, -1px -1px 0 #3e2723, 1px -1px 0 #3e2723, -1px 1px 0 #3e2723, 1px 1px 0 #3e2723;
-}
-
-.logo-o {
-  position: relative;
-  display: inline-block;
-}
-
-.logo-o::after {
-  content: "";
-  position: absolute;
-  top: 15%;
-  left: 40%;
-  width: 15%;
-  height: 70%;
-  background-color: #ffffff;
-  transform: rotate(-35deg);
-  border: 1.5px solid #3e2723;
-  border-radius: 2px;
+  text-decoration: none;
 }
 
 .header__logo img {
-  width: 2rem;
   height: 2rem;
+  width: auto;
   object-fit: contain;
-  border-radius: var(--radius-sm);
+  display: block;
 }
 
 .header__icon-btn {
@@ -871,13 +845,15 @@ main {
 }
 
 .footer__brand {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.75rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  color: #ffffff;
-  -webkit-text-stroke: 1.5px #3e2723;
-  text-shadow: 2px 2px 0 #3e2723, -1px -1px 0 #3e2723, 1px -1px 0 #3e2723, -1px 1px 0 #3e2723, 1px 1px 0 #3e2723;
+  display: block;
+}
+
+.footer__brand img {
+  height: 2rem;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin-inline: auto;
 }
 
 .footer__nav {
