@@ -106,6 +106,62 @@
 
 
 /* -------------------------------------------------------------
+   2b. DARK MODE — override token di atas saat <html data-theme="dark">
+   Catatan: --color-surface-90, --color-primary-30, dkk TIDAK perlu
+   diulang di sini karena rumusnya pakai var(), otomatis ikut
+   warna baru begitu token dasarnya berubah.
+   ------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  /* Colors — Primary */
+  --color-primary:                  #f0a878;
+  --color-on-primary:               #401a08;
+  --color-primary-container:        #8a4518;
+  --color-on-primary-container:     #fbe8d8;
+  --color-inverse-primary:          #c2652a;
+
+  /* Colors — Secondary */
+  --color-secondary:                   #cec6be;
+  --color-on-secondary:                #2a2420;
+  --color-secondary-container:         #504840;
+  --color-on-secondary-container:      #eae2da;
+
+  /* Colors — Tertiary */
+  --color-tertiary:                   #e8a0a0;
+  --color-on-tertiary:                #2e1515;
+  --color-tertiary-container:         #6e3030;
+  --color-on-tertiary-container:      #fce0e0;
+
+  /* Colors — Surface */
+  --color-surface:                    #1f1611;
+  --color-surface-dim:                #1f1611;
+  --color-surface-bright:             #443428;
+  --color-surface-container-lowest:   #161009;
+  --color-surface-container-low:      #271d16;
+  --color-surface-container:          #2e2219;
+  --color-surface-container-high:     #392b20;
+  --color-surface-container-highest:  #443428;
+  --color-surface-variant:            #4a3c30;
+  --color-on-surface:                 #f0e6da;
+  --color-on-surface-variant:         #d2c4b6;
+  --color-inverse-surface:            #f0e6da;
+  --color-inverse-on-surface:         #1f1611;
+
+  /* Colors — Background & Outline */
+  --color-background:       #1f1611;
+  --color-on-background:    #f0e6da;
+  --color-outline:          #968577;
+  --color-outline-variant:  #4a3c30;
+  --color-surface-tint:     #f0a878;
+
+  /* Colors — Error */
+  --color-error:              #f2b8b0;
+  --color-on-error:           #601410;
+  --color-error-container:    #8c2a1f;
+  --color-on-error-container: #fce4e0;
+}
+
+
+/* -------------------------------------------------------------
    3. RESET & BASE STYLES
    ------------------------------------------------------------- */
 *,
@@ -129,6 +185,19 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header,
+.hero,
+.brand-story,
+.catalog,
+.testimonials,
+.footer,
+.product-card,
+.product-carousel,
+.product-detail {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -278,12 +347,39 @@ img {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #3e2723;
+  text-shadow: 2px 2px 0 #3e2723, -1px -1px 0 #3e2723, 1px -1px 0 #3e2723, -1px 1px 0 #3e2723, 1px 1px 0 #3e2723;
+}
+
+.logo-o {
+  position: relative;
+  display: inline-block;
+}
+
+.logo-o::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 40%;
+  width: 15%;
+  height: 70%;
+  background-color: #ffffff;
+  transform: rotate(-35deg);
+  border: 1.5px solid #3e2723;
+  border-radius: 2px;
 }
 
 .header__logo img {
-  height: 2.5rem;
-  width: auto;
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
+  border-radius: var(--radius-sm);
 }
 
 .header__icon-btn {
@@ -780,13 +876,13 @@ main {
 }
 
 .footer__brand {
-  display: inline-block;
-}
-
-.footer__brand img {
-  height: 3rem;
-  width: auto;
-  object-fit: contain;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #3e2723;
+  text-shadow: 2px 2px 0 #3e2723, -1px -1px 0 #3e2723, 1px -1px 0 #3e2723, -1px 1px 0 #3e2723, 1px 1px 0 #3e2723;
 }
 
 .footer__nav {
@@ -1001,4 +1097,54 @@ main {
   transform: scale(0.95);
 }
 
+
+
+/* -------------------------------------------------------------
+   15. POLICY PAGE
+   ------------------------------------------------------------- */
+.policy-page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-block: 6rem;
+  padding-inline: 1.5rem;
+  line-height: 1.8;
+}
+
+.policy-page h1 {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-on-surface);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.policy-page h2 {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  color: var(--color-on-surface);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+.policy-page h3 {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  color: var(--color-on-surface);
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.policy-page p, .policy-page ul, .policy-page ol {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 1.5rem;
+}
+
+.policy-page ul, .policy-page ol {
+  padding-left: 1.5rem;
+}
+
+.policy-page a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
 

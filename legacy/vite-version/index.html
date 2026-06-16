@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kopi Kenteng - Kemurnian Biji Kopi Pilihan</title>
 
+  <!-- Theme bootstrap: set data-theme SEBELUM CSS dirender, biar nggak ada flash warna salah -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/Logo-circle.svg" />
 
@@ -28,12 +37,12 @@
 
       <!-- Logo -->
       <a href="/" class="header__logo">
-        <img src="assets/header.png" alt="Kopi Kenteng">
+        K<span class="logo-o">O</span>PI KENTENG
       </a>
 
-      <!-- Cart Button -->
-      <button class="header__icon-btn" aria-label="Cart">
-        <span class="material-symbols-outlined">shopping_bag</span>
+      <!-- Theme Toggle Button -->
+      <button class="header__icon-btn" id="theme-toggle" aria-label="Ganti mode terang/gelap">
+        <span class="material-symbols-outlined" id="theme-toggle-icon">dark_mode</span>
       </button>
 
     </div>
@@ -195,9 +204,7 @@
   <footer class="footer">
     <div class="footer__inner">
 
-      <a href="/" class="footer__brand">
-        <img src="assets/header.png" alt="Kopi Kenteng">
-      </a>
+      <div class="footer__brand">K<span class="logo-o">O</span>PI KENTENG</div>
 
       <nav aria-label="Footer navigation">
         <ul class="footer__nav">
@@ -229,6 +236,7 @@
        JAVASCRIPT
        ============================================================ -->
   <!-- Custom Script -->
+  <script src="theme.js"></script>
   <script src="index.js"></script>
 
 </body>
