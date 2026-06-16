@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Produk - Kopi Kenteng</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/Logo-circle.svg" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER / TOP APP BAR
+       ============================================================ -->
+  <header class="header">
+    <div class="header__inner">
+      <button class="header__icon-btn" aria-label="Menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <a href="/" class="header__logo">
+        KØPI KENTENG
+      </a>
+
+      <button class="header__icon-btn" aria-label="Cart">
+        <span class="material-symbols-outlined">shopping_bag</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main>
+    <section class="product-detail">
+      <div class="product-detail__grid" id="product-container">
+        <!-- Dinamis diisi oleh JS -->
+        <p>Loading...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">KØPI KENTENG</div>
+
+      <nav aria-label="Footer navigation">
+        <ul class="footer__nav">
+          <li><a href="#">Sourcing</a></li>
+          <li><a href="#">Brewing Guide</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Shipping</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__socials">
+        <a href="#" class="footer__social-link" aria-label="Website">
+          <span class="material-symbols-outlined">public</span>
+        </a>
+        <a href="#" class="footer__social-link" aria-label="Email">
+          <span class="material-symbols-outlined">mail</span>
+        </a>
+      </div>
+
+      <div class="footer__copy">
+        &copy; 2024 Kopi Kenteng. Cultivating Excellence.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script src="product.js"></script>
+
+</body>
+
+</html>

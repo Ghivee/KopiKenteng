@@ -8,6 +8,7 @@
    1. GOOGLE FONTS IMPORT
    ------------------------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Manrope:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 
 
@@ -277,11 +278,11 @@ img {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--font-headline);
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   color: var(--color-primary);
 }
 
@@ -594,11 +595,19 @@ main {
 }
 
 .product-card__desc {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   font-size: 0.875rem;
   font-weight: 300;
   line-height: 1.7;
   color: var(--color-on-surface-variant);
+}
+
+.product-card__price {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
 }
 
 .product-card__footer {
@@ -778,9 +787,9 @@ main {
 }
 
 .footer__brand {
-  font-family: var(--font-headline);
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: 0.05em;
   color: var(--color-primary);
 }
@@ -846,4 +855,153 @@ main {
   .footer__nav {
     gap: 3rem;
   }
+}
+
+/* -------------------------------------------------------------
+   14. PRODUCT DETAIL PAGE
+   ------------------------------------------------------------- */
+.product-detail {
+  padding-block: 4rem;
+  padding-inline: 1.5rem;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.product-detail__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  .product-detail__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Carousel Styles */
+.product-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  background-color: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.product-carousel__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.product-carousel__slide {
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.product-carousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-carousel__dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.product-carousel__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.product-carousel__dot.active {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+/* Product Info Styles */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-info__badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-surface-90);
+  border: 1px solid var(--color-outline-variant-50);
+  border-radius: var(--radius-full);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-on-surface);
+  margin-bottom: 1rem;
+  align-self: flex-start;
+}
+
+.product-info__title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-on-surface);
+  margin-bottom: 0.5rem;
+}
+
+.product-info__price {
+  font-family: var(--font-headline);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 2rem;
+}
+
+.product-info__desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 2rem;
+}
+
+.product-info__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-on-primary);
+  font-family: var(--font-label);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: var(--shadow-cta);
+  transition: background-color 0.3s, transform 0.1s;
+  cursor: pointer;
+  border: none;
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+.product-info__cta:hover {
+  background-color: var(--color-on-primary-fixed-variant);
+}
+
+.product-info__cta:active {
+  transform: scale(0.95);
 }
