@@ -29,3 +29,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 });
+
+  // --- 2. Dynamic Catalog Rendering ---
+  const catalogGrid = document.getElementById('catalog-grid');
+  if (catalogGrid) {
+    fetch('products.json')
+      .then(response => response.json())
+      .then(products => {
+        catalogGrid.innerHTML = '';
+        products.forEach((product, index) => {
+          const delayClass = index > 0 ? 'fade-in--delay-2' : '';
+          const cardHTML = \`n            <article class="product-card fade-in ${delayClass}">
+              <div class="product-card__image-wrap">
+                <img src="" loading="lazy" width="400" height="400" alt="" />
+                <div class="product-card__badge"><span></span></div>
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title"></h3>
+                <p class="product-card__desc">...</p>
+                <div class="product-card__price"></div>
+                <div class="product-card__footer">
+                  <a href="product.html?id=" class="btn-outline">Lihat Detail</a>
+                </div>
+              </div>
+            </article>
+          \;
+          catalogGrid.insertAdjacentHTML('beforeend', cardHTML);
+        });
+        // Re-init fade-in for new elements
+        initFadeElements();
+      })
+      .catch(err => {
+        console.error('Failed to load products:', err);
+        catalogGrid.innerHTML = '<p>Gagal memuat katalog produk.</p>';
+      });
+  }
+

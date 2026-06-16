@@ -1,0 +1,28 @@
+[
+  {
+    "id": "arabica",
+    "badge": "Arabica Blend",
+    "title": "Premium Arabica",
+    "price": "Rp 85.000",
+    "description": "Nikmati kompleksitas rasa dengan notes fruity dan floral yang elegan. Tingkat keasaman yang cerah, sangat cocok untuk metode penyeduhan manual (manual brew) favorit Anda. Dipanen langsung dari dataran tinggi Banjarnegara, biji kopi Arabica kami melalui proses pasca panen yang ketat untuk memastikan tidak ada kecacatan rasa.",
+    "whatsappText": "Halo Kopi Kenteng, saya ingin memesan Premium Arabica.",
+    "images": [
+      "assets/arabica-1.jpg",
+      "assets/arabica-2.jpg",
+      "assets/arabica-3.jpg"
+    ]
+  },
+  {
+    "id": "robusta",
+    "badge": "Robusta Dark",
+    "title": "Classic Robusta",
+    "price": "Rp 55.000",
+    "description": "Menawarkan body yang tebal dan karakter rasa yang bold dengan sentuhan earthy. Pilihan sempurna untuk dipadukan dengan susu, menciptakan es kopi susu yang creamy dan kuat. Dipetik dari kebun pilihan, Robusta kami di-roast pada level dark untuk mengeluarkan aroma khas yang membangkitkan semangat.",
+    "whatsappText": "Halo Kopi Kenteng, saya ingin memesan Classic Robusta.",
+    "images": [
+      "assets/robusta-1.jpg",
+      "assets/robusta-2.jpg",
+      "assets/robusta-3.jpg"
+    ]
+  }
+]
