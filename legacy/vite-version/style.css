@@ -280,6 +280,12 @@ img {
   gap: 0.75rem;
 }
 
+.header__logo img {
+  height: 2.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
 .header__icon-btn {
   display: flex;
   align-items: center;
@@ -775,6 +781,12 @@ main {
 
 .footer__brand {
   display: inline-block;
+}
+
+.footer__brand img {
+  height: 3rem;
+  width: auto;
+  object-fit: contain;
 }
 
 .footer__nav {
