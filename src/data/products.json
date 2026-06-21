@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arabica-banjarnegara-01",
+    "name": "[CONTOH — ganti dengan nama produk asli] Arabica Banjarnegara",
+    "category": "Arabica",
+    "tastingNotes": "[CONTOH — profil rasa singkat] Nuansa cokelat, caramel, dan sedikit asam buah yang menyegarkan",
+    "price": 0,
+    "weightGram": 200,
+    "image": "/images/product-arabica.jpg",
+    "badge": "Best Seller",
+    "available": true
+  },
+  {
+    "id": "robusta-banjarnegara-01",
+    "name": "[CONTOH — ganti dengan nama produk asli] Robusta Banjarnegara",
+    "category": "Robusta",
+    "tastingNotes": "[CONTOH — profil rasa singkat] Body tebal, earthy, dan aftertaste cokelat yang khas",
+    "price": 0,
+    "weightGram": 200,
+    "image": "/images/product-robusta.jpg",
+    "badge": null,
+    "available": true
+  },
+  {
+    "id": "house-blend-01",
+    "name": "[CONTOH — ganti dengan nama produk asli] House Blend Kenteng",
+    "category": "Blend",
+    "tastingNotes": "[CONTOH — profil rasa singkat] Perpaduan Arabica & Robusta, seimbang dan mudah dinikmati",
+    "price": 0,
+    "weightGram": 200,
+    "image": "/images/product-blend.jpg",
+    "badge": "Baru",
+    "available": true
+  }
+]
