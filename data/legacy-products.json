@@ -1,0 +1,46 @@
+[
+  {
+    "id": "arabica",
+    "badge": "Arabica Blend",
+    "title": "Kopi Banjarnegara Arabica",
+    "tastingNotes": "Fruity • Bright Acidity • Clean Finish",
+    "price": "Rp 85.000",
+    "weight": "250g",
+    "description": "Profil rasa yang kompleks dengan sentuhan buah tropis, cocok untuk V60 atau manual brew lainnya. Dipanen langsung dari dataran tinggi Banjarnegara.",
+    "whatsappText": "Halo Kopi Kenteng, saya mau pesan Kopi Banjarnegara Arabica.",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBjcKK22NkdkiwX2G8fRMCINu3O0oRA4hw62HJluh2Qz44zp_6Mr5xMZDGYqDy4lKLKc5xdgXAuPaxZk1ZkbDHeG16MmXA3XUuTfm9H9gtST9QrpTVfYrtxJa0zyh4XKis6kBmvaS7-P14_KbQAebv_BW_u66uDRHUDQkrIyR8z7BGhF6rv6gPWfos3a76OMy3kRLkoQ32t1C_U7odTAkmRSNJ9ysL04i3-EQIOdPYzC8IG8PRrJQEjL5oB2B2H6vBp8OP0aA9bnLA",
+    "images": [
+      "assets/arabica-1.jpg",
+      "assets/arabica-2.jpg",
+      "assets/arabica-3.jpg"
+    ]
+  },
+  {
+    "id": "robusta",
+    "badge": "Robusta Dark",
+    "title": "Kopi Banjarnegara Robusta",
+    "tastingNotes": "Earthy • Full Body • Dark Chocolate",
+    "price": "Rp 55.000",
+    "weight": "250g",
+    "description": "Rasa yang kuat dan pekat, sangat pas untuk kopi susu tradisional atau espresso base. Disangrai dark untuk mengeluarkan aroma khas.",
+    "whatsappText": "Halo Kopi Kenteng, saya mau pesan Kopi Banjarnegara Robusta.",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDwm7dbRFuYlYwy0qTYVyIejh3jEv8FYWnZBvFsPwdLZr8qYjYs0AE_KMDl9UAdK0xNv7WubCwuhiOMXjtZ4Pu50V0DNR3nPxuBJ8Tv-kZyMMa-a_S3-sVF6AJMb9LFavTX1zlZWE2sydiMOmcUiPy05CmWU2jhfEJzx9F58UPgsSQQ2TefbogROvVSSA9eqzo7jJbx26bfX7SkMDum4uNBepwVXP3sh7PW6nvWVksdiuYtlzbJN52adn3EP4aUIxS9O_zUGxDceCY",
+    "images": [
+      "assets/robusta-1.jpg",
+      "assets/robusta-2.jpg",
+      "assets/robusta-3.jpg"
+    ]
+  },
+  {
+    "id": "greenbean",
+    "badge": "Green Bean",
+    "title": "Green Bean Banjarnegara",
+    "tastingNotes": "Raw • Unroasted • Home Roast Ready",
+    "price": "Rp 45.000",
+    "weight": "500g",
+    "description": "Biji kopi mentah pilihan dari Banjarnegara untuk Anda yang ingin menyangrai sendiri di rumah. Nikmati kesegaran maksimal dengan roast sesuai selera.",
+    "whatsappText": "Halo Kopi Kenteng, saya mau pesan Green Bean Banjarnegara.",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBa5QaMrpnj46TKoABHcFUbsGiKUSITgocAvhi2zR1x7dI79W0cXpFKZwRzkd112LU6O0p69iAi8xGemx2WCGf-6gtg7kPdUenfbP_bDDUGzIrk9WUwZ1lT0LFebe1sPc4t50JiZIhGzqhDotsmozcCM-8oq2x_DNjaKxY7luc3q9VAwvFjWV8X9JMyKxgAYtiPBmYFZ8HSvUKezcfxouIrE2IK10BDhL-ueefqliw8sk7pKIhPtd0Cv4v7pyEssTTxpXNbKFeRTdo",
+    "images": []
+  }
+]

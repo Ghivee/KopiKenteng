@@ -41,84 +41,85 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-kopi-cream: #faf5ee;
-  --color-kopi-brown: #3e2723;
-  --color-kopi-brown-light: #5d4037;
-  --color-kopi-gold: #c9a96e;
-  --color-kopi-gold-light: #d4b87a;
-  --color-kopi-dark: #1a1210;
-  --color-kopi-dark-surface: #2c1f1a;
-  --color-kopi-dark-card: #3a2a23;
+  /* Brand tokens */
+  --color-kopi-cream: #faf8f5;
+  --color-kopi-brown: #1c1917;
+  --color-kopi-brown-light: #44403c;
+  --color-kopi-gold: #a8885a;
+  --color-kopi-gold-light: #c4a06e;
+  --color-kopi-dark: #0c0a09;
+  --color-kopi-dark-surface: #1c1917;
+  --color-kopi-dark-card: #292524;
   --color-kopi-wa: #25d366;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: #faf5ee;
-  --foreground: #3e2723;
+  --radius: 0.5rem;
+  --background: #faf8f5;
+  --foreground: #1c1917;
   --card: #ffffff;
-  --card-foreground: #3e2723;
+  --card-foreground: #1c1917;
   --popover: #ffffff;
-  --popover-foreground: #3e2723;
-  --primary: #3e2723;
-  --primary-foreground: #faf5ee;
-  --secondary: #f0e6d6;
-  --secondary-foreground: #3e2723;
-  --muted: #f0e6d6;
-  --muted-foreground: #6d5d4e;
-  --accent: #c9a96e;
-  --accent-foreground: #3e2723;
+  --popover-foreground: #1c1917;
+  --primary: #1c1917;
+  --primary-foreground: #faf8f5;
+  --secondary: #f5f0eb;
+  --secondary-foreground: #1c1917;
+  --muted: #f5f0eb;
+  --muted-foreground: #78716c;
+  --accent: #a8885a;
+  --accent-foreground: #1c1917;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e0d5c5;
-  --input: #e0d5c5;
-  --ring: #c9a96e;
+  --border: #e8e0d8;
+  --input: #e8e0d8;
+  --ring: #a8885a;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: #f5ede0;
-  --sidebar-foreground: #3e2723;
-  --sidebar-primary: #3e2723;
-  --sidebar-primary-foreground: #faf5ee;
-  --sidebar-accent: #f0e6d6;
-  --sidebar-accent-foreground: #3e2723;
-  --sidebar-border: #e0d5c5;
-  --sidebar-ring: #c9a96e;
+  --sidebar: #f5f0eb;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #1c1917;
+  --sidebar-primary-foreground: #faf8f5;
+  --sidebar-accent: #ede8e2;
+  --sidebar-accent-foreground: #1c1917;
+  --sidebar-border: #e8e0d8;
+  --sidebar-ring: #a8885a;
 }
 
 .dark {
-  --background: #1a1210;
-  --foreground: #f0e6d6;
-  --card: #2c1f1a;
-  --card-foreground: #f0e6d6;
-  --popover: #2c1f1a;
-  --popover-foreground: #f0e6d6;
-  --primary: #c9a96e;
-  --primary-foreground: #1a1210;
-  --secondary: #3a2a23;
-  --secondary-foreground: #f0e6d6;
-  --muted: #3a2a23;
-  --muted-foreground: #a89484;
-  --accent: #c9a96e;
-  --accent-foreground: #1a1210;
+  --background: #0c0a09;
+  --foreground: #f5f0eb;
+  --card: #1c1917;
+  --card-foreground: #f5f0eb;
+  --popover: #1c1917;
+  --popover-foreground: #f5f0eb;
+  --primary: #f5f0eb;
+  --primary-foreground: #0c0a09;
+  --secondary: #292524;
+  --secondary-foreground: #f5f0eb;
+  --muted: #292524;
+  --muted-foreground: #a8a29e;
+  --accent: #a8885a;
+  --accent-foreground: #0c0a09;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: #4a3828;
-  --input: #4a3828;
-  --ring: #c9a96e;
+  --border: #2d2420;
+  --input: #2d2420;
+  --ring: #a8885a;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #2c1f1a;
-  --sidebar-foreground: #f0e6d6;
-  --sidebar-primary: #c9a96e;
-  --sidebar-primary-foreground: #1a1210;
-  --sidebar-accent: #3a2a23;
-  --sidebar-accent-foreground: #f0e6d6;
-  --sidebar-border: #4a3828;
-  --sidebar-ring: #c9a96e;
+  --sidebar: #1c1917;
+  --sidebar-foreground: #f5f0eb;
+  --sidebar-primary: #a8885a;
+  --sidebar-primary-foreground: #0c0a09;
+  --sidebar-accent: #292524;
+  --sidebar-accent-foreground: #f5f0eb;
+  --sidebar-border: #2d2420;
+  --sidebar-ring: #a8885a;
 }
 
 @layer base {
@@ -133,8 +134,8 @@
 /* Scroll reveal animation */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
@@ -144,20 +145,20 @@
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--muted);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border-radius: 4px;
+  background: var(--border);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground);
+  background: var(--muted-foreground);
 }
 
 /* Smooth scroll */
@@ -165,48 +166,30 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Navbar transition */
-.navbar-scrolled {
-  background-color: var(--card) !important;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-}
-
 /* Product card hover */
 .product-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-}
-
-/* Floating WA button pulse */
-@keyframes wa-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-  70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-}
-
-.wa-float {
-  animation: wa-pulse 2s infinite;
+  transform: translateY(-2px);
 }
 
 /* Hero overlay gradient */
 .hero-overlay {
   background: linear-gradient(
-    to bottom,
-    rgba(62, 39, 35, 0.7) 0%,
-    rgba(62, 39, 35, 0.5) 50%,
-    rgba(62, 39, 35, 0.8) 100%
+    160deg,
+    rgba(12, 10, 9, 0.55) 0%,
+    rgba(12, 10, 9, 0.35) 50%,
+    rgba(12, 10, 9, 0.75) 100%
   );
 }
 
 .dark .hero-overlay {
   background: linear-gradient(
-    to bottom,
-    rgba(26, 18, 16, 0.8) 0%,
-    rgba(26, 18, 16, 0.6) 50%,
-    rgba(26, 18, 16, 0.9) 100%
+    160deg,
+    rgba(12, 10, 9, 0.65) 0%,
+    rgba(12, 10, 9, 0.45) 50%,
+    rgba(12, 10, 9, 0.85) 100%
   );
 }

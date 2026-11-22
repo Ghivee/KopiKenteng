@@ -9,24 +9,59 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
-model User {
+model AdminUser {
   id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
+  password  String   // Hashed password
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model Post {
+model Product {
+  id           String   @id @default(cuid())
+  name         String
+  category     String
+  tastingNotes String
+  price        Int
+  weightGram   Int
+  image        String
+  badge        String?
+  available    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Testimonial {
   id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
+  name      String
+  area      String
+  quote     String
+  rating    Int?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Promo {
+  id          String   @id @default(cuid())
+  active      Boolean  @default(false)
+  title       String
+  description String
+  validUntil  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteSettings {
+  id          String   @id @default("global") // Single row
+  phone       String   @default("+62 815-5964-9530")
+  email       String   @default("ghifariahmad212@gmail.com")
+  address     String   @default("Banjarnegara, Jawa Tengah")
+  hours       String   @default("Senin–Minggu, 09.00–17.00 WIB")
+  instagram   String   @default("kopikenteng")
+  storyQuote  String   @default("Kesederhanaan yang dibalut dengan kehangatan premium.")
+  updatedAt   DateTime @updatedAt
 }
