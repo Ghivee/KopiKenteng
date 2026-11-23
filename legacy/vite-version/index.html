@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kopi Kenteng menghadirkan biji kopi premium Arabica dan Robusta terbaik Nusantara. Rasakan kemurnian kopi sejati.">
+  <meta name="theme-color" content="#faf5ee">
+  <meta property="og:title" content="Kopi Kenteng - Kemurnian Biji Kopi Pilihan">
+  <meta property="og:description" content="Kopi Kenteng menghadirkan biji kopi premium Arabica dan Robusta terbaik Nusantara.">
+  <meta property="og:image" content="https://kopikenteng.vercel.app/assets/hero-bg.jpg">
+  <meta property="og:url" content="https://kopikenteng.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kopikenteng.vercel.app/">
+
+  <!-- LocalBusiness JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Kopi Kenteng",
+    "description": "Kopi Kenteng menghadirkan biji kopi premium Arabica dan Robusta terbaik Nusantara.",
+    "url": "https://kopikenteng.vercel.app",
+    "telephone": "+6281559649530",
+    "email": "ghifariahmad212@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Banjarnegara",
+      "addressRegion": "Jawa Tengah",
+      "addressCountry": "ID"
+    },
+    "openingHours": "Mo-Su 09:00-17:00",
+    "sameAs": [
+      "https://instagram.com/kopikenteng"
+    ],
+    "image": "https://kopikenteng.vercel.app/assets/hero-bg.jpg"
+  }
+  </script>
+
+  <title>Kopi Kenteng - Kemurnian Biji Kopi Pilihan</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Manrope:wght@200..800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Theme bootstrap -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/Logo-circle.svg" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="manifest" href="manifest.json">
+</head>
+
+
+<body>
+
+  <!-- ============================================================
+       HEADER / TOP APP BAR
+       ============================================================ -->
+  <header class="header">
+    <div class="header__inner">
+
+      <!-- Menu Button -->
+      <button class="header__icon-btn" aria-label="Menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <!-- Logo -->
+      <a href="/" class="header__logo">
+        <img src="assets/header.png" alt="Kopi Kenteng" />
+      </a>
+
+      <!-- Theme Toggle Button -->
+      <button class="header__icon-btn" id="theme-toggle" aria-label="Ganti mode terang/gelap">
+        <span class="material-symbols-outlined" id="theme-toggle-icon">dark_mode</span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       NAV DRAWER
+       ============================================================ -->
+  <div class="nav-overlay" id="nav-overlay"></div>
+  <nav class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <ul class="nav-drawer__list">
+      <li><a href="index.html#" class="nav-drawer__link">Beranda</a></li>
+      <li><a href="index.html#brand-story" class="nav-drawer__link">Tentang Kami</a></li>
+      <li><a href="index.html#katalog" class="nav-drawer__link">Katalog</a></li>
+      <li><a href="index.html#testimonials" class="nav-drawer__link">Testimoni</a></li>
+    </ul>
+    
+    <div class="nav-drawer__divider"></div>
+    
+    <ul class="nav-drawer__list" style="margin-bottom: 0;">
+      <li><a href="faq.html" class="nav-drawer__link" style="font-size: 1rem;">FAQ</a></li>
+      <li><a href="syarat-ketentuan.html" class="nav-drawer__link" style="font-size: 1rem;">Syarat & Ketentuan</a></li>
+      <li><a href="privacy-policy.html" class="nav-drawer__link" style="font-size: 1rem;">Privacy Policy</a></li>
+    </ul>
+
+    <a href="https://wa.me/6281559649530?text=Halo%2C%20saya%20mau%20order%20kopi" target="_blank" rel="noopener noreferrer" class="btn-primary nav-drawer__cta" style="text-align:center; padding: 1rem; border-radius: var(--radius-sm); text-decoration: none;">
+      Pesan via WhatsApp
+    </a>
+
+    <div class="nav-drawer__contact">
+      <strong>Jam Operasional:</strong><br>
+      Senin - Minggu: 09.00 - 17.00 WIB<br><br>
+      <strong>Kontak:</strong><br>
+      +62 815-5964-9530
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main>
+
+    <!-- ----------------------------------------------------------
+         HERO SECTION
+         ---------------------------------------------------------- -->
+    <section class="hero">
+      <div class="hero__bg">
+        <img
+          src="assets/hero-bg.jpg"
+          alt="Secangkir kopi berasap di atas meja kayu, disinari cahaya golden hour yang hangat" />
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="hero__content fade-in fade-in--delay-2">
+        <h1 class="hero__title">
+          Kemurnian Biji Kopi Pilihan, <br />
+          <em>Langsung di Genggaman Anda</em>
+        </h1>
+        <p class="hero__subtitle">
+          Menghadirkan pengalaman ngopi otentik dengan biji kopi terbaik Nusantara.
+          Dipanggang dengan dedikasi tinggi untuk secangkir kesempurnaan.
+        </p>
+        <a href="#katalog" class="hero__cta">
+          Lihat Varian Kopi
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         BRAND STORY SECTION
+         ---------------------------------------------------------- -->
+    <section id="brand-story" class="brand-story">
+      <div class="brand-story__inner fade-in">
+        <span class="section-eyebrow">Filosofi Kami</span>
+        <h2 class="section-title">Dedikasi Kami</h2>
+        <div class="section-divider"></div>
+        <p class="brand-story__text">
+          Di Kopi Kenteng, kami percaya bahwa setiap cangkir kopi bercerita. Dari dataran
+          tinggi yang sejuk hingga proses roasting yang teliti, kami menjaga warisan rasa
+          untuk memastikan Anda menikmati kekayaan kopi Indonesia seutuhnya. Kesederhanaan
+          yang dibalut dengan kehangatan premium.
+        </p>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         PRODUCT CATALOG SECTION
+         ---------------------------------------------------------- -->
+    <section class="catalog" id="katalog">
+      <div class="catalog__header fade-in">
+        <h2 class="section-title">Koleksi Terpilih</h2>
+        <p class="catalog__subtitle">Varian biji kopi unggulan untuk setiap selera.</p>
+      </div>
+
+      <div class="catalog__grid" id="catalog-grid">
+        <!-- Products will be dynamically rendered here from products.json -->
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         TESTIMONIALS / SOCIAL PROOF SECTION
+         ---------------------------------------------------------- -->
+    <section id="testimonials" class="testimonials">
+      <div class="testimonials__header fade-in">
+        <span class="material-symbols-outlined testimonials__quote-icon">format_quote</span>
+        <h2 class="section-title">Apa Kata Mereka</h2>
+      </div>
+
+      <div style="max-width: 1000px; margin: 0 auto; width: 100%;">
+        <!-- Elfsight Google Reviews | Untitled Google Reviews -->
+        <script src="https://elfsightcdn.com/platform.js" async></script>
+        <div class="elfsight-app-5c842a17-ba2d-42df-b969-9b06b655e414" data-elfsight-app-lazy></div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         CONTACT & LOCATION SECTION
+         ---------------------------------------------------------- -->
+    <section id="kontak" class="contact-section">
+      <div class="contact__inner fade-in">
+        <div class="contact__info">
+          <h2 class="section-title" style="text-align: left;">Hubungi Kami</h2>
+          
+          <div class="contact__item">
+            <span class="material-symbols-outlined contact__icon">location_on</span>
+            <div class="contact__text">
+              <h3>Alamat</h3>
+              <p>Banjarnegara, Jawa Tengah</p>
+            </div>
+          </div>
+          
+          <div class="contact__item">
+            <span class="material-symbols-outlined contact__icon">schedule</span>
+            <div class="contact__text">
+              <h3>Jam Operasional</h3>
+              <p>Senin - Minggu<br>09.00 - 17.00 WIB</p>
+            </div>
+          </div>
+          
+          <div class="contact__item">
+            <span class="material-symbols-outlined contact__icon">forum</span>
+            <div class="contact__text">
+              <h3>WhatsApp</h3>
+              <p><a href="https://wa.me/6281559649530?text=Halo%2C%20saya%20mau%20order%20kopi" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: none;">+62 815-5964-9530</a></p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact__map">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15825.864696113824!2d109.6896!3d-7.399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7aa123456789%3A0x123456789abcdef!2sBanjarnegara!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FLOATING ACTION BUTTON (WhatsApp)
+       ============================================================ -->
+  <a href="https://wa.me/6281559649530?text=Halo%2C%20saya%20mau%20order%20kopi" class="fab-whatsapp" aria-label="Chat di WhatsApp" target="_blank"
+    rel="noopener noreferrer">
+    <span class="material-symbols-outlined">chat</span>
+    <span class="fab-whatsapp__ping"></span>
+  </a>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <div class="footer__brand"><img src="assets/header.png" alt="Kopi Kenteng" /></div>
+
+      <nav aria-label="Footer navigation">
+        <ul class="footer__nav">
+          <li><a href="index.html#brand-story">Tentang Kami</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="syarat-ketentuan.html">Syarat & Ketentuan</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__socials">
+        <a href="https://instagram.com/kopikenteng" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined">photo_camera</span>
+        </a>
+        <a href="mailto:ghifariahmad212@gmail.com" class="footer__social-link" aria-label="Email">
+          <span class="material-symbols-outlined">mail</span>
+        </a>
+      </div>
+
+      <div class="footer__copy">
+        &copy; 2024 Kopi Kenteng. Cultivating Excellence.
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script src="theme.js"></script>
+  <script src="nav.js"></script>
+  <script src="index.js"></script>
+
+</body>
+
+</html>
+
