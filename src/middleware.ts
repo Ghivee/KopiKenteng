@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { updateSession } from './lib/auth'
+import { decrypt, updateSession } from './lib/auth'
 
 export async function middleware(req: NextRequest) {
   // Try to update session if it exists
@@ -14,7 +14,8 @@ export async function middleware(req: NextRequest) {
 
     // Check if session exists
     const session = req.cookies.get('session')?.value
-    if (!session) {
+    const valid = session ? await decrypt(session).then(() => true, () => false) : false
+    if (!valid) {
       const url = req.nextUrl.clone()
       url.pathname = '/admin/login'
       return NextResponse.redirect(url)

@@ -4,6 +4,13 @@ import prisma from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
 import { z } from 'zod'
+import { getSession } from '@/lib/auth'
+
+// Server action bisa dipanggil dari alamat mana pun, jadi tiap perubahan memeriksa sesi sendiri.
+async function requireAdmin() {
+  const session = await getSession()
+  if (!session?.admin) throw new Error('Sesi admin tidak sah. Silakan masuk kembali.')
+}
 
 // Validations
 const ProductSchema = z.object({
@@ -79,6 +86,7 @@ export async function getProducts() {
 }
 
 export async function createProduct(formData: FormData) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     const rawData = {
       name: formData.get('name'),
@@ -113,6 +121,7 @@ export async function createProduct(formData: FormData) {
 }
 
 export async function updateProduct(id: string, formData: FormData) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     const rawData = {
       name: formData.get('name'),
@@ -148,6 +157,7 @@ export async function updateProduct(id: string, formData: FormData) {
 }
 
 export async function deleteProduct(id: string) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     await prisma.product.delete({ where: { id } })
     revalidatePath('/admin/products')
@@ -169,6 +179,7 @@ export async function getTestimonials() {
 }
 
 export async function createTestimonial(formData: FormData) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     const rawData = {
       name: formData.get('name'),
@@ -187,6 +198,7 @@ export async function createTestimonial(formData: FormData) {
 }
 
 export async function updateTestimonial(id: string, formData: FormData) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     const rawData = {
       name: formData.get('name'),
@@ -205,6 +217,7 @@ export async function updateTestimonial(id: string, formData: FormData) {
 }
 
 export async function deleteTestimonial(id: string) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     await prisma.testimonial.delete({ where: { id } })
     revalidatePath('/admin/testimonials')
@@ -226,6 +239,7 @@ export async function getPromo() {
 }
 
 export async function upsertPromo(formData: FormData) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     const rawData = {
       active: formData.get('active') === 'on',
@@ -265,6 +279,7 @@ export async function getSiteSettings() {
 }
 
 export async function updateSiteSettings(formData: FormData) {
+  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
   try {
     const rawData = {
       phone: formData.get('phone') as string,

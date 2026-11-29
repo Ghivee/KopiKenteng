@@ -131,9 +131,9 @@ function Navbar() {
           {/* Logo */}
           <a href="#beranda" className="flex items-center gap-3 shrink-0">
             <img
-              src="/images/logo.png"
-              alt="Kopi Kenteng"
-              className="h-8 w-8 rounded-full object-cover"
+              src="/images/logo-mark.jpg"
+              alt=""
+              className="h-10 w-10 rounded-full object-cover"
             />
             <span
               suppressHydrationWarning
@@ -273,14 +273,14 @@ function HeroSection() {
       <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center">
         <div className="space-y-8">
           <div className="space-y-5">
-            <p className="text-white/50 text-xs sm:text-sm uppercase tracking-[0.2em] font-medium font-[family-name:var(--font-poppins)]">
+            <p className="text-kopi-gold-light text-xs sm:text-sm uppercase tracking-[0.2em] font-medium font-[family-name:var(--font-poppins)]">
               Kopi Nusantara Premium · Banjarnegara
             </p>
             <h1 className="font-[family-name:var(--font-poppins)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
               Kemurnian Biji Kopi,{" "}
-              <span className="text-kopi-gold">Langsung di Genggaman</span>
+              <span className="text-kopi-gold-light">Langsung di Genggaman</span>
             </h1>
-            <p className="text-white/60 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-[family-name:var(--font-plus-jakarta)]">
+            <p className="text-white/85 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-[family-name:var(--font-plus-jakarta)]">
               Dipanggang dalam batch kecil. Dikirim segar. Untuk mereka yang paham kualitas.
             </p>
           </div>
@@ -288,7 +288,7 @@ function HeroSection() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href="#katalog"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-kopi-brown font-semibold px-7 py-3.5 rounded-full text-sm transition-all duration-300 hover:bg-white/90 active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-kopi-gold-light text-kopi-brown font-semibold px-7 py-3.5 rounded-full text-sm transition-all duration-300 hover:brightness-110 active:scale-95"
             >
               Lihat Koleksi
               <ArrowRight className="h-4 w-4" />
@@ -691,7 +691,7 @@ function Footer() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-10">
           <div className="col-span-2 sm:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
-              <img src="/images/logo.png" alt="Kopi Kenteng Logo" className="h-8 w-8 rounded-full object-cover" />
+              <img src="/images/logo-mark.jpg" alt="" className="h-9 w-9 rounded-full object-cover" />
               <span className="font-[family-name:var(--font-poppins)] font-semibold text-[15px]">Kopi Kenteng</span>
             </div>
             <p className="text-background/50 text-sm leading-relaxed font-[family-name:var(--font-plus-jakarta)]">

@@ -42,11 +42,11 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   /* Brand tokens */
-  --color-kopi-cream: #faf8f5;
-  --color-kopi-brown: #1c1917;
+  --color-kopi-cream: #f8f3eb;
+  --color-kopi-brown: #2b1708;
   --color-kopi-brown-light: #44403c;
-  --color-kopi-gold: #a8885a;
-  --color-kopi-gold-light: #c4a06e;
+  --color-kopi-gold: #c2955c;
+  --color-kopi-gold-light: #e6bd85;
   --color-kopi-dark: #0c0a09;
   --color-kopi-dark-surface: #1c1917;
   --color-kopi-dark-card: #292524;
@@ -55,20 +55,20 @@
 
 :root {
   --radius: 0.5rem;
-  --background: #faf8f5;
-  --foreground: #1c1917;
+  --background: #f8f3eb;
+  --foreground: #241812;
   --card: #ffffff;
   --card-foreground: #1c1917;
   --popover: #ffffff;
   --popover-foreground: #1c1917;
-  --primary: #1c1917;
+  --primary: #4a2c18;
   --primary-foreground: #faf8f5;
   --secondary: #f5f0eb;
   --secondary-foreground: #1c1917;
   --muted: #f5f0eb;
-  --muted-foreground: #78716c;
-  --accent: #a8885a;
-  --accent-foreground: #1c1917;
+  --muted-foreground: #62564b;
+  --accent: #8a5a2c;
+  --accent-foreground: #fffdf9;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #e8e0d8;
   --input: #e8e0d8;
@@ -177,19 +177,7 @@ html {
 
 /* Hero overlay gradient */
 .hero-overlay {
-  background: linear-gradient(
-    160deg,
-    rgba(12, 10, 9, 0.55) 0%,
-    rgba(12, 10, 9, 0.35) 50%,
-    rgba(12, 10, 9, 0.75) 100%
-  );
-}
-
-.dark .hero-overlay {
-  background: linear-gradient(
-    160deg,
-    rgba(12, 10, 9, 0.65) 0%,
-    rgba(12, 10, 9, 0.45) 50%,
-    rgba(12, 10, 9, 0.85) 100%
-  );
+  background:
+    radial-gradient(80% 70% at 50% 50%, rgba(24, 14, 9, 0.78) 0%, rgba(24, 14, 9, 0.55) 55%, rgba(24, 14, 9, 0.35) 100%),
+    linear-gradient(0deg, rgba(24, 14, 9, 0.75) 0%, transparent 55%);
 }
