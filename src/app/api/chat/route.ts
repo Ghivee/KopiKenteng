@@ -3,12 +3,13 @@ import { streamText } from "ai";
 import { getProducts, getSiteSettings } from "@/app/admin/actions";
 import { KATALOG_BAWAAN } from "@/lib/katalog-bawaan";
 import { infoToko, rupiah } from "@/lib/toko";
+import { kunciGroq } from "@/lib/groq";
 
 // Allow streaming responses up to 30 seconds
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = kunciGroq();
   if (!apiKey) return new Response("Tanya jawab belum diaktifkan", { status: 503 });
 
   const body = await req.json().catch(() => null);

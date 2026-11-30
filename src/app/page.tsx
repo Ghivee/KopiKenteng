@@ -3,6 +3,7 @@ import HomeClient from "@/components/home/HomeClient";
 import MaintenanceNotice from "@/components/maintenance-notice";
 import { KATALOG_BAWAAN } from "@/lib/katalog-bawaan";
 import { infoToko } from "@/lib/toko";
+import { kunciGroq } from "@/lib/groq";
 
 export const revalidate = 0;
 
@@ -18,7 +19,7 @@ export default async function Page() {
         testimonials={testimonials}
         promo={promo}
         toko={infoToko(settings)}
-        chatAktif={!!process.env.GROQ_API_KEY}
+        chatAktif={!!kunciGroq()}
       />
       {databaseMati && process.env.DATABASE_URL && <MaintenanceNotice />}
     </>

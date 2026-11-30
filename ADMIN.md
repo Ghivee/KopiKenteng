@@ -49,7 +49,7 @@ Vercel > proyek **kopi-kenteng** > **Settings > Environment Variables** (lingkun
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase, **Project Settings > API Keys**, kunci `service_role`. Rahasia: jangan dibagikan. |
 | `ADMIN_PASS` | Kata sandi admin buatan Anda. Pakai yang panjang. |
 | `JWT_SECRET` | Teks acak minimal 16 karakter. Di Mac: `openssl rand -base64 32`. |
-| `GROQ_API_KEY` | Boleh dikosongkan. Dari console.groq.com; bila diisi, tombol **Tanya** muncul di situs. |
+| `GROQ_API_KEY` (atau `PLACES_API_KEY`) | Boleh dikosongkan. Dari console.groq.com; bila diisi, tombol **Tanya** muncul di situs. |
 
 `[YOUR-PASSWORD]` pada alamat database diganti kata sandi database. Karakter seperti `@` atau `#` di kata sandi harus di-encode (`%40`, `%23`).
 

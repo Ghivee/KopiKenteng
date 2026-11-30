@@ -44,7 +44,7 @@ data/                 the legacy product data used by seed.js
 
 ## Bahasa Indonesia
 
-Situs web untuk Kopi Kenteng, brand kopi lokal. Di luar katalog statis, situs ini membawa bagian-bagian yang benar-benar dibutuhkan kedai kopi kecil untuk menjalankan kehadiran online-nya sehari-hari: promo yang bisa diperbarui sendiri, testimoni, blog, dan FAQ, serta area admin sehingga semua itu tidak perlu mengubah kode setiap kali ada yang berubah. Endpoint chat menjawab pertanyaan pengunjung lewat LLM, sehingga pertanyaan umum tetap dijawab cepat meskipun di luar jam operasional.
+Situs web untuk Kopi Kenteng, brand kopi lokal. Di luar katalog statis, situs ini membawa bagian-bagian yang benar-benar dibutuhkan kedai kopi kecil untuk menjalankan kehadiran online-nya sehari-hari: promo yang bisa diperbarui sendiri dan testimoni, serta area admin sehingga semua itu tidak perlu mengubah kode setiap kali ada yang berubah. Endpoint chat menjawab pertanyaan pengunjung lewat LLM, sehingga pertanyaan umum tetap dijawab cepat meskipun di luar jam operasional.
 
 ### Fungsi
 
