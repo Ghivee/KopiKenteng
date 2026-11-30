@@ -5,78 +5,78 @@ import { revalidatePath } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { getSession } from '@/lib/auth'
+import { nomorWa } from '@/lib/toko'
 
 // Server action bisa dipanggil dari alamat mana pun, jadi tiap perubahan memeriksa sesi sendiri.
 async function requireAdmin() {
   const session = await getSession()
-  if (!session?.admin) throw new Error('Sesi admin tidak sah. Silakan masuk kembali.')
+  if (!session?.admin) throw new Error('Sesi Anda habis. Muat ulang halaman lalu masuk lagi.')
 }
 
-// Validations
-const ProductSchema = z.object({
-  name: z.string().min(1, "Nama produk wajib diisi"),
-  category: z.string().min(1, "Kategori wajib diisi"),
-  tastingNotes: z.string(),
-  price: z.coerce.number().min(0, "Harga tidak valid"),
-  weightGram: z.coerce.number().min(0, "Berat tidak valid"),
-  badge: z.string().optional().nullable(),
-  available: z.boolean(),
-  image: z.string().optional(),
-})
+type Hasil = { error?: string; success?: boolean }
 
-const TestimonialSchema = z.object({
-  name: z.string().min(1, "Nama wajib diisi"),
-  area: z.string().min(1, "Area wajib diisi"),
-  quote: z.string().min(1, "Testimoni wajib diisi"),
-  rating: z.coerce.number().min(1).max(5).optional().nullable(),
-})
-
-const PromoSchema = z.object({
-  active: z.boolean(),
-  title: z.string(),
-  description: z.string(),
-  validUntil: z.string().optional().nullable(),
-})
-
-// Klien Storage dibuat saat dipakai: tanpa variabel Supabase, halaman publik tetap bisa dibangun dan dibuka.
-function storageClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  // Use service role key if available for bypassing RLS, otherwise anon key
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !key) throw new Error("Penyimpanan gambar belum diatur (variabel Supabase kosong).")
-  return createClient(url, key)
-}
-
-async function saveFileToSupabase(file: File | null): Promise<string | null> {
-  if (!file || file.size === 0) return null;
-  
-  const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
-  
-  // Create a unique filename
-  const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
-  
-  const supabase = storageClient()
-  const { data, error } = await supabase
-    .storage
-    .from('images')
-    .upload(`products/${filename}`, buffer, {
-      contentType: file.type,
-      upsert: false
-    })
-
-  if (error) {
-    console.error("Supabase Storage error:", error);
-    throw new Error("Gagal mengunggah gambar ke Supabase");
+// Menjalankan perubahan: periksa sesi, simpan, segarkan halaman, dan ubah galat jadi kalimat yang bisa dipahami.
+async function ubah(kerja: () => Promise<unknown>): Promise<Hasil> {
+  try {
+    await requireAdmin()
+    await kerja()
+    revalidatePath('/', 'layout')
+    return { success: true }
+  } catch (error: any) {
+    console.error(error)
+    if (error instanceof z.ZodError) return { error: error.issues[0]?.message || 'Periksa lagi isian Anda.' }
+    if (String(error?.name).startsWith('Prisma')) {
+      return { error: error?.code === 'P2025' ? 'Data ini sudah tidak ada. Muat ulang halaman.' : 'Gagal menyimpan ke database. Periksa sambungan database (lihat Bantuan).' }
+    }
+    return { error: error?.message || 'Terjadi kesalahan. Coba lagi.' }
   }
+}
 
-  // Get public URL
-  const { data: publicUrlData } = supabase
-    .storage
-    .from('images')
-    .getPublicUrl(`products/${filename}`)
+const teks = (nama: string, maks = 200) => z.string({ error: `${nama} wajib diisi` }).trim().min(1, `${nama} wajib diisi`).max(maks, `${nama} terlalu panjang`)
+const angka = (nama: string) => z.string().trim().min(1, `${nama} wajib diisi`).transform(Number).pipe(z.number({ error: `${nama} harus angka` }).int(`${nama} harus angka bulat`).min(0, `${nama} tidak boleh negatif`).max(100_000_000, `${nama} terlalu besar`))
+const isian = (f: FormData, k: string) => String(f.get(k) ?? '')
 
-  return publicUrlData.publicUrl;
+const ProductSchema = z.object({
+  name: teks('Nama produk', 120),
+  category: teks('Jenis', 60),
+  tastingNotes: teks('Catatan rasa', 400),
+  price: angka('Harga'),
+  weightGram: angka('Berat'),
+  badge: z.string().trim().max(30, 'Label terlalu panjang').transform((v) => v || null),
+  available: z.boolean(),
+})
+
+// -- Foto --
+const JENIS_FOTO: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+
+async function simpanFoto(file: File) {
+  if (!JENIS_FOTO[file.type]) throw new Error('Foto harus JPG, PNG, atau WebP.')
+  if (file.size > 3 * 1024 * 1024) throw new Error('Ukuran foto paling besar 3 MB.')
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  // Dibuat saat dipakai: tanpa variabel Supabase, halaman lain tetap berjalan.
+  if (!url || !key) throw new Error('Unggah foto belum aktif: NEXT_PUBLIC_SUPABASE_URL atau SUPABASE_SERVICE_ROLE_KEY belum diisi.')
+  const supabase = createClient(url, key)
+  const nama = `products/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${JENIS_FOTO[file.type]}`
+  const { error } = await supabase.storage.from('images').upload(nama, Buffer.from(await file.arrayBuffer()), { contentType: file.type, upsert: false })
+  if (error) {
+    console.error('Supabase Storage error:', error)
+    throw new Error('Foto gagal diunggah. Pastikan bucket "images" ada di Supabase.')
+  }
+  return supabase.storage.from('images').getPublicUrl(nama).data.publicUrl
+}
+
+async function dataProduk(formData: FormData) {
+  const data = ProductSchema.parse({
+    name: isian(formData, 'name'), category: isian(formData, 'category'), tastingNotes: isian(formData, 'tastingNotes'),
+    price: isian(formData, 'price'), weightGram: isian(formData, 'weightGram'), badge: isian(formData, 'badge'),
+    available: formData.get('available') === 'on',
+  })
+  let image = isian(formData, 'image').trim()
+  if (image && !/^(https:\/\/|\/)/.test(image)) throw new Error('Alamat foto harus diawali https:// atau /')
+  const file = formData.get('imageFile')
+  if (file instanceof File && file.size > 0) image = await simpanFoto(file)
+  return { ...data, image }
 }
 
 // -- Products --
@@ -88,91 +88,28 @@ export async function getProducts() {
     return []
   }
 }
-
 export async function createProduct(formData: FormData) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    const rawData = {
-      name: formData.get('name'),
-      category: formData.get('category'),
-      tastingNotes: formData.get('tastingNotes'),
-      price: formData.get('price'),
-      weightGram: formData.get('weightGram'),
-      badge: formData.get('badge') || null,
-      available: formData.get('available') === 'on',
-    }
-
-    const parsed = ProductSchema.parse(rawData)
-    const file = formData.get('imageFile') as File | null;
-    
-    let imagePath = formData.get('image') as string || '';
-    if (file && file.size > 0) {
-      const savedPath = await saveFileToSupabase(file);
-      if (savedPath) imagePath = savedPath;
-    }
-
-    await prisma.product.create({ 
-      data: { ...parsed, image: imagePath }
-    })
-    
-    revalidatePath('/admin/products')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    console.error(error)
-    return { error: error.message || "Terjadi kesalahan" }
-  }
+  return ubah(async () => prisma.product.create({ data: await dataProduk(formData) }))
 }
-
 export async function updateProduct(id: string, formData: FormData) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    const rawData = {
-      name: formData.get('name'),
-      category: formData.get('category'),
-      tastingNotes: formData.get('tastingNotes'),
-      price: formData.get('price'),
-      weightGram: formData.get('weightGram'),
-      badge: formData.get('badge') || null,
-      available: formData.get('available') === 'on',
-    }
-
-    const parsed = ProductSchema.parse(rawData)
-    const file = formData.get('imageFile') as File | null;
-    let imagePath = formData.get('image') as string;
-    
-    if (file && file.size > 0) {
-      const savedPath = await saveFileToSupabase(file);
-      if (savedPath) imagePath = savedPath;
-    }
-
-    await prisma.product.update({ 
-      where: { id }, 
-      data: { ...parsed, image: imagePath || '' } 
-    })
-    
-    revalidatePath('/admin/products')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    console.error(error)
-    return { error: error.message || "Terjadi kesalahan" }
-  }
+  return ubah(async () => prisma.product.update({ where: { id }, data: await dataProduk(formData) }))
 }
-
+export async function setProductAvailable(id: string, available: boolean) {
+  return ubah(() => prisma.product.update({ where: { id }, data: { available: available === true } }))
+}
 export async function deleteProduct(id: string) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    await prisma.product.delete({ where: { id } })
-    revalidatePath('/admin/products')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    return { error: "Gagal menghapus produk" }
-  }
+  return ubah(() => prisma.product.delete({ where: { id } }))
 }
 
 // -- Testimonials --
+const TestimonialSchema = z.object({
+  name: teks('Nama', 80),
+  area: teks('Kota', 80),
+  quote: teks('Isi testimoni', 600),
+  rating: z.string().transform((v) => (v ? Number(v) : null)).pipe(z.number().int().min(1).max(5, 'Nilai 1 sampai 5').nullable()),
+})
+const dataTestimoni = (f: FormData) => TestimonialSchema.parse({ name: isian(f, 'name'), area: isian(f, 'area'), quote: isian(f, 'quote'), rating: isian(f, 'rating') })
+
 export async function getTestimonials() {
   try {
     return await prisma.testimonial.findMany({ orderBy: { createdAt: 'desc' } })
@@ -181,55 +118,14 @@ export async function getTestimonials() {
     return []
   }
 }
-
 export async function createTestimonial(formData: FormData) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    const rawData = {
-      name: formData.get('name'),
-      area: formData.get('area'),
-      quote: formData.get('quote'),
-      rating: formData.get('rating') ? Number(formData.get('rating')) : null,
-    }
-    const parsed = TestimonialSchema.parse(rawData)
-    await prisma.testimonial.create({ data: parsed })
-    revalidatePath('/admin/testimonials')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    return { error: error.message || "Terjadi kesalahan" }
-  }
+  return ubah(async () => prisma.testimonial.create({ data: dataTestimoni(formData) }))
 }
-
 export async function updateTestimonial(id: string, formData: FormData) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    const rawData = {
-      name: formData.get('name'),
-      area: formData.get('area'),
-      quote: formData.get('quote'),
-      rating: formData.get('rating') ? Number(formData.get('rating')) : null,
-    }
-    const parsed = TestimonialSchema.parse(rawData)
-    await prisma.testimonial.update({ where: { id }, data: parsed })
-    revalidatePath('/admin/testimonials')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    return { error: error.message || "Terjadi kesalahan" }
-  }
+  return ubah(async () => prisma.testimonial.update({ where: { id }, data: dataTestimoni(formData) }))
 }
-
 export async function deleteTestimonial(id: string) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    await prisma.testimonial.delete({ where: { id } })
-    revalidatePath('/admin/testimonials')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    return { error: "Gagal menghapus testimoni" }
-  }
+  return ubah(() => prisma.testimonial.delete({ where: { id } }))
 }
 
 // -- Promo --
@@ -241,69 +137,39 @@ export async function getPromo() {
     return null
   }
 }
-
 export async function upsertPromo(formData: FormData) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    const rawData = {
-      active: formData.get('active') === 'on',
-      title: formData.get('title'),
-      description: formData.get('description'),
-      validUntil: formData.get('validUntil') || null,
-    }
-    const parsed = PromoSchema.parse(rawData)
-    
-    const existing = await prisma.promo.findFirst()
-    if (existing) {
-      await prisma.promo.update({ where: { id: existing.id }, data: parsed })
-    } else {
-      await prisma.promo.create({ data: parsed })
-    }
-    
-    revalidatePath('/admin/promo')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    return { error: error.message || "Terjadi kesalahan" }
-  }
+  return ubah(async () => {
+    const data = z.object({
+      active: z.boolean(),
+      title: z.string().trim().max(80, 'Judul terlalu panjang'),
+      description: z.string().trim().max(300, 'Keterangan terlalu panjang'),
+      validUntil: z.string().trim().max(60).transform((v) => v || null),
+    }).refine((p) => !p.active || (p.title && p.description), 'Isi judul dan keterangan sebelum promo ditayangkan.')
+      .parse({ active: formData.get('active') === 'on', title: isian(formData, 'title'), description: isian(formData, 'description'), validUntil: isian(formData, 'validUntil') })
+    const lama = await prisma.promo.findFirst()
+    return lama ? prisma.promo.update({ where: { id: lama.id }, data }) : prisma.promo.create({ data })
+  })
 }
 
 // -- Site Settings --
 export async function getSiteSettings() {
   try {
-    let settings = await prisma.siteSettings.findUnique({ where: { id: 'global' } });
-    if (!settings) {
-      settings = await prisma.siteSettings.create({ data: { id: 'global' } });
-    }
-    return settings;
+    return await prisma.siteSettings.upsert({ where: { id: 'global' }, update: {}, create: { id: 'global', storyQuote: '' } })
   } catch (error) {
     console.error('[getSiteSettings] DB error:', error)
     return null
   }
 }
-
 export async function updateSiteSettings(formData: FormData) {
-  try { await requireAdmin() } catch (error: any) { return { error: error.message as string } }
-  try {
-    const rawData = {
-      phone: formData.get('phone') as string,
-      email: formData.get('email') as string,
-      address: formData.get('address') as string,
-      hours: formData.get('hours') as string,
-      instagram: formData.get('instagram') as string,
-      storyQuote: formData.get('storyQuote') as string,
-    }
-    
-    await prisma.siteSettings.update({
-      where: { id: 'global' },
-      data: rawData
-    })
-    
-    revalidatePath('/admin/settings')
-    revalidatePath('/')
-    return { success: true }
-  } catch (error: any) {
-    console.error(error)
-    return { error: "Gagal menyimpan pengaturan" }
-  }
+  return ubah(async () => {
+    const data = z.object({
+      phone: teks('Nomor WhatsApp', 30).refine((v) => /^62\d{8,13}$/.test(nomorWa(v)), 'Nomor WhatsApp tidak lengkap. Contoh: 0815 1234 5678'),
+      email: z.string().trim().pipe(z.email('Email tidak valid')),
+      instagram: teks('Instagram', 60).transform((v) => v.replace(/^@/, '')),
+      hours: teks('Jam buka', 100),
+      address: teks('Alamat', 300),
+      storyQuote: z.string().trim().max(300, 'Kutipan terlalu panjang'),
+    }).parse(Object.fromEntries(['phone', 'email', 'instagram', 'hours', 'address', 'storyQuote'].map((k) => [k, isian(formData, k)])))
+    return prisma.siteSettings.upsert({ where: { id: 'global' }, update: data, create: { id: 'global', ...data } })
+  })
 }

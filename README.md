@@ -1,12 +1,12 @@
 # Kopi Kenteng
 
-The website for Kopi Kenteng, a local coffee brand. Beyond a static catalogue, it carries the parts a small coffee shop actually needs to run its online presence day to day: promos it can update itself, testimonials, a blog, an FAQ, and an admin area so none of that requires editing code every time something changes. A chat endpoint answers visitor questions through an LLM, so a common question gets a fast answer even outside business hours.
+The website for Kopi Kenteng, a local coffee brand: a product catalogue with ordering over WhatsApp, and an admin area so products, promos, testimonials and contact details can be changed without editing code. An optional chat endpoint answers visitor questions through an LLM.
 
 [Baca dalam Bahasa Indonesia di bawah](#bahasa-indonesia)
 
 ## What it does
 
-- **Public pages**: home, blog, FAQ, a privacy policy, terms and conditions, plus a sitemap and robots file for search engines.
+- **Public pages**: catalogue with prices, how to order, contact, privacy policy, terms, sitemap and robots.
 - **Content stored in Postgres through Prisma**: `Product`, `Promo`, `Testimonial` and `SiteSettings` are all editable without touching code, and `AdminUser` holds the login accounts that can edit them.
 - **Admin area** protected by a JWT-based login, separate from the public site.
 - **A chat API route** (`src/app/api/chat`) built on the Vercel AI SDK, calling Groq's OpenAI-compatible endpoint, so visitor questions about the menu, hours or location get an answer without a human needing to be online.
@@ -15,6 +15,8 @@ The website for Kopi Kenteng, a local coffee brand. Beyond a static catalogue, i
 ## Tech stack
 
 Next.js, TypeScript, Tailwind CSS, shadcn/ui, Prisma with PostgreSQL, Supabase, the Vercel AI SDK for the chat feature.
+
+Admin guide (Indonesian): [ADMIN.md](ADMIN.md).
 
 ## Getting started
 
@@ -33,7 +35,7 @@ npm run dev
 ## Project structure
 
 ```
-src/app/              pages and API routes (admin, api/chat, api/data, blog, faq, ...)
+src/app/              pages and API routes (admin, api/chat, ...)
 prisma/schema.prisma  the data models
 data/                 the legacy product data used by seed.js
 ```
@@ -46,7 +48,7 @@ Situs web untuk Kopi Kenteng, brand kopi lokal. Di luar katalog statis, situs in
 
 ### Fungsi
 
-- **Halaman publik**: beranda, blog, FAQ, kebijakan privasi, syarat dan ketentuan, serta berkas sitemap dan robots untuk mesin pencari.
+- **Halaman publik**: katalog dan harga, cara pesan, kontak, kebijakan privasi, syarat dan ketentuan, sitemap, dan robots.
 - **Konten tersimpan di Postgres lewat Prisma**: `Product`, `Promo`, `Testimonial`, dan `SiteSettings` semuanya bisa diedit tanpa menyentuh kode, dan `AdminUser` menyimpan akun login yang bisa mengeditnya.
 - **Area admin** dilindungi login berbasis JWT, terpisah dari situs publik.
 - **Rute API chat** (`src/app/api/chat`) berbasis Vercel AI SDK, memanggil endpoint Groq yang kompatibel OpenAI, sehingga pertanyaan pengunjung soal menu, jam buka, atau lokasi tetap terjawab tanpa perlu ada manusia yang online.
@@ -73,7 +75,7 @@ npm run dev
 ### Struktur
 
 ```
-src/app/              halaman dan rute API (admin, api/chat, api/data, blog, faq, ...)
+src/app/              halaman dan rute API (admin, api/chat, ...)
 prisma/schema.prisma  model data
 data/                 data produk lama yang dipakai seed.js
 ```

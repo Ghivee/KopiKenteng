@@ -24,9 +24,7 @@ export async function decrypt(input: string): Promise<any> {
   return payload;
 }
 
-export async function login(password: string) {
-  // Hardcoded simple verification for now if no DB user exists, 
-  // but we will use the DB in the action.
+export async function login() {
   const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 1 day
   const session = await encrypt({ admin: true, expires });
 
@@ -54,7 +52,8 @@ export async function getSession() {
 
 export async function updateSession(request: NextRequest) {
   const session = request.cookies.get("session")?.value;
-  if (!session) return;
+  // Hanya saat membuka halaman: pada POST, cookie baru bisa menimpa perintah keluar.
+  if (!session || request.method !== "GET") return;
 
   // Refresh the session so it doesn't expire
   let parsed: any;

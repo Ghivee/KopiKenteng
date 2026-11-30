@@ -1,88 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { handleLogin } from "./actions";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Lock, ArrowRight, ShieldCheck } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
+import { handleLogin } from "./actions";
 
 export default function LoginPage() {
-  const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
+  const [memuat, setMemuat] = useState(false);
+  const [galat, setGalat] = useState("");
+  const [lihat, setLihat] = useState(false);
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const kirim = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
-    const formData = new FormData(e.currentTarget);
-    const res = await handleLogin(formData);
-    
-    if (res?.error) {
-      toast({
-        variant: "destructive",
-        title: "Login Gagal",
-        description: res.error,
-      });
-      setLoading(false);
-    }
+    setMemuat(true);
+    setGalat("");
+    const data = new FormData(e.currentTarget);
+    // Bila berhasil, server mengalihkan ke /admin.
+    const hasil = await handleLogin(data);
+    if (hasil?.error) setGalat(hasil.error);
+    setMemuat(false);
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-background px-4 sm:px-6">
-      
-      <div className="w-full max-w-sm mb-8 text-center space-y-4">
-        <Link href="/" className="inline-block">
-          <img src="/images/logo.png" alt="Logo" className="w-14 h-14 rounded-full mx-auto shadow-sm" />
-        </Link>
-        <div>
-          <h1 className="text-2xl font-bold font-[family-name:var(--font-poppins)] text-foreground">Masuk Admin</h1>
-          <p className="text-sm text-muted-foreground mt-1 font-[family-name:var(--font-plus-jakarta)]">
-            Akses dashboard kontrol Kopi Kenteng.
-          </p>
-        </div>
-      </div>
-
-      <div className="w-full max-w-sm bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
-        <div className="px-6 py-4 bg-muted/20 border-b border-border flex items-center justify-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-muted-foreground" />
-          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Kawasan Terbatas</span>
-        </div>
-        
-        <form onSubmit={onSubmit} className="p-6 space-y-6">
-          <div className="space-y-3">
-            <div className="relative">
-              <Input 
-                type="password" 
-                name="password" 
-                placeholder="Kata sandi..." 
-                required 
-                autoComplete="current-password"
-                className="w-full pl-10 bg-muted/30 h-12 rounded-xl focus-visible:ring-kopi-gold transition-shadow text-base"
-              />
-              <Lock className="w-5 h-5 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-            </div>
-          </div>
-          
-          <Button 
-            type="submit" 
-            className="w-full h-12 bg-foreground text-background hover:bg-foreground/90 rounded-xl font-semibold flex items-center justify-center gap-2" 
-            disabled={loading}
-          >
-            {loading ? "Memverifikasi..." : (
-              <>
-                Lanjutkan <ArrowRight className="w-4 h-4" />
-              </>
-            )}
-          </Button>
+    <main className="flex min-h-[100dvh] items-center justify-center bg-background px-5 py-10">
+      <div className="w-full max-w-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/logo-mark.jpg" alt="" width={56} height={56} className="h-14 w-14 rounded-full" />
+        <h1 className="mt-5 font-[family-name:var(--font-poppins)] text-2xl font-semibold">Masuk admin Kopi Kenteng</h1>
+        <form onSubmit={kirim} className="mt-6">
+          <label htmlFor="password" className="text-sm font-medium">Kata sandi</label>
+          <input id="password" name="password" type={lihat ? "text" : "password"} required autoComplete="current-password" aria-describedby={galat ? "galat" : undefined} className="mt-2 min-h-12 w-full rounded-lg border border-border bg-card px-3 text-base" />
+          <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm text-muted-foreground">
+            <input type="checkbox" checked={lihat} onChange={(e) => setLihat(e.target.checked)} className="h-4 w-4" />
+            Tampilkan kata sandi
+          </label>
+          {galat && <p id="galat" role="alert" className="mt-2 text-sm text-destructive">{galat}</p>}
+          <button type="submit" disabled={memuat} className="mt-4 min-h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground disabled:opacity-60">{memuat ? "Memeriksa…" : "Masuk"}</button>
         </form>
+        <Link href="/" className="mt-4 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4">Kembali ke situs</Link>
       </div>
-
-      <div className="mt-8 text-center">
-        <p className="text-xs text-muted-foreground font-[family-name:var(--font-plus-jakarta)] flex items-center justify-center gap-1">
-          <Lock className="w-3 h-3" /> Dilindungi Enkripsi Cuid
-        </p>
-      </div>
-    </div>
+    </main>
   );
 }

@@ -1,4 +1,4 @@
-import { getPromo } from "../actions"
+import { getPromo } from "../../actions"
 import PromoClient from "./PromoClient"
 
 export default async function PromoPage() {
