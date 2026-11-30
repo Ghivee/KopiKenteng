@@ -1,37 +1,27 @@
-import { getProducts, getTestimonials, getPromo } from "./admin/actions";
-import { getSiteSettings } from "./admin/actions";
+import { getProducts, getTestimonials, getPromo, getSiteSettings } from "./admin/actions";
 import HomeClient from "@/components/home/HomeClient";
 import MaintenanceNotice from "@/components/maintenance-notice";
 import { KATALOG_BAWAAN } from "@/lib/katalog-bawaan";
+import { infoToko } from "@/lib/toko";
+import { kunciGroq } from "@/lib/groq";
 
-export const revalidate = 0; // Dynamic for now, or could use ISG
+export const revalidate = 0;
 
 export default async function Page() {
-  const [productsResult, testimonialsResult, promoResult, settingsResult] = await Promise.allSettled([
-    getProducts(),
-    getTestimonials(),
-    getPromo(),
-    getSiteSettings()
-  ]);
-
-  const dariDatabase = productsResult.status === 'fulfilled' ? productsResult.value : [];
-  const testimonials = testimonialsResult.status === 'fulfilled' ? testimonialsResult.value : [];
-  const promo = promoResult.status === 'fulfilled' ? promoResult.value : null;
-  const settings = settingsResult.status === 'fulfilled' ? settingsResult.value : null;
-
-  // getSiteSettings mengembalikan null hanya bila basis data tidak menjawab (mis. proyek dijeda).
-  const databaseDown = settings === null;
-  const products = databaseDown ? KATALOG_BAWAAN : dariDatabase;
+  const [products, testimonials, promo, settings] = await Promise.all([getProducts(), getTestimonials(), getPromo(), getSiteSettings()]);
+  // getSiteSettings mengembalikan null hanya bila basis data tidak menjawab (mis. belum diatur atau dijeda).
+  const databaseMati = settings === null;
 
   return (
     <>
-      <HomeClient 
-        initialProducts={products} 
-        initialTestimonials={testimonials} 
-        initialPromo={promo} 
-        settings={settings} 
+      <HomeClient
+        products={databaseMati ? KATALOG_BAWAAN : products}
+        testimonials={testimonials}
+        promo={promo}
+        toko={infoToko(settings)}
+        chatAktif={!!kunciGroq()}
       />
-      {databaseDown && process.env.DATABASE_URL && <MaintenanceNotice />}
+      {databaseMati && process.env.DATABASE_URL && <MaintenanceNotice />}
     </>
   );
 }

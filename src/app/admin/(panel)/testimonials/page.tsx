@@ -1,4 +1,4 @@
-import { getTestimonials } from "../actions"
+import { getTestimonials } from "../../actions"
 import TestimonialsClient from "./TestimonialsClient"
 
 export default async function TestimonialsPage() {

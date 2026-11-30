@@ -18,46 +18,16 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const JUDUL = "Kopi Kenteng | Kopi dari Banjarnegara";
+const RINGKAS = "Arabica, Robusta, dan green bean dari Banjarnegara. Lihat harga dan pesan lewat WhatsApp.";
+
 export const metadata: Metadata = {
-  title: "Kopi Kenteng — Kemurnian Biji Kopi Pilihan, Langsung di Genggaman Anda",
-  description:
-    "Menghadirkan pengalaman ngopi otentik dengan biji kopi terbaik Nusantara. Biji kopi premium Arabica & Robusta asal Banjarnegara, dipanggang dengan dedikasi tinggi.",
-  keywords: [
-    "Kopi Kenteng",
-    "kopi Banjarnegara",
-    "biji kopi premium",
-    "Arabica",
-    "Robusta",
-    "kopi Nusantara",
-    "kopi artisanal",
-  ],
-  authors: [{ name: "Kopi Kenteng" }],
-  icons: {
-    icon: "/images/logo.png",
-  },
-  openGraph: {
-    title: "Kopi Kenteng — Kemurnian Biji Kopi Pilihan",
-    description:
-      "Menghadirkan pengalaman ngopi otentik dengan biji kopi terbaik Nusantara. Dipanggang dengan dedikasi tinggi untuk secangkir kesempurnaan.",
-    url: "https://kopikenteng.vercel.app/",
-    siteName: "Kopi Kenteng",
-    type: "website",
-    images: [
-      {
-        url: "/images/hero-bg.jpg",
-        width: 1344,
-        height: 768,
-        alt: "Kopi Kenteng - Biji Kopi Premium Banjarnegara",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Kopi Kenteng — Kemurnian Biji Kopi Pilihan",
-    description:
-      "Menghadirkan pengalaman ngopi otentik dengan biji kopi terbaik Nusantara.",
-    images: ["/images/hero-bg.jpg"],
-  },
+  metadataBase: new URL("https://kopikenteng.vercel.app"),
+  title: JUDUL,
+  description: RINGKAS,
+  icons: { icon: "/images/logo-mark.jpg" },
+  openGraph: { title: JUDUL, description: RINGKAS, url: "/", siteName: "Kopi Kenteng", type: "website", locale: "id_ID", images: [{ url: "/images/hero-bg.jpg", width: 1344, height: 768, alt: "Biji kopi di atas karung goni" }] },
+  twitter: { card: "summary_large_image", title: JUDUL, description: RINGKAS, images: ["/images/hero-bg.jpg"] },
 };
 
 export default function RootLayout({

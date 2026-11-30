@@ -1,4 +1,4 @@
-import { getProducts } from "../actions"
+import { getProducts } from "../../actions"
 import ProductsClient from "./ProductsClient"
 
 export default async function ProductsPage() {
