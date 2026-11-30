@@ -38,11 +38,14 @@ const PromoSchema = z.object({
   validUntil: z.string().optional().nullable(),
 })
 
-// Initialize Supabase Client for Storage
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-// Use service role key if available for bypassing RLS, otherwise anon key
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-const supabase = createClient(supabaseUrl, supabaseKey)
+// Klien Storage dibuat saat dipakai: tanpa variabel Supabase, halaman publik tetap bisa dibangun dan dibuka.
+function storageClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  // Use service role key if available for bypassing RLS, otherwise anon key
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) throw new Error("Penyimpanan gambar belum diatur (variabel Supabase kosong).")
+  return createClient(url, key)
+}
 
 async function saveFileToSupabase(file: File | null): Promise<string | null> {
   if (!file || file.size === 0) return null;
@@ -53,6 +56,7 @@ async function saveFileToSupabase(file: File | null): Promise<string | null> {
   // Create a unique filename
   const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
   
+  const supabase = storageClient()
   const { data, error } = await supabase
     .storage
     .from('images')
