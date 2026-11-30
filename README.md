@@ -12,8 +12,6 @@ The website for Kopi Kenteng, a local coffee brand. Beyond a static catalogue, i
 - **A chat API route** (`src/app/api/chat`) built on the Vercel AI SDK, calling Groq's OpenAI-compatible endpoint, so visitor questions about the menu, hours or location get an answer without a human needing to be online.
 - **Legacy data migration**: `seed.js` and `data/legacy-products.json` load the product catalogue over from the site's earlier version, so the product history was not lost when the site was rebuilt on Next.js.
 
-`legacy/vite-version/` is that earlier React and Vite site, merged into this repository together with its own commit history, rather than being discarded when the Next.js version replaced it.
-
 ## Tech stack
 
 Next.js, TypeScript, Tailwind CSS, shadcn/ui, Prisma with PostgreSQL, Supabase, the Vercel AI SDK for the chat feature.
@@ -38,7 +36,6 @@ npm run dev
 src/app/              pages and API routes (admin, api/chat, api/data, blog, faq, ...)
 prisma/schema.prisma  the data models
 data/                 the legacy product data used by seed.js
-legacy/vite-version/  the site's earlier Vite-based version, with its own history
 ```
 
 ---
@@ -54,8 +51,6 @@ Situs web untuk Kopi Kenteng, brand kopi lokal. Di luar katalog statis, situs in
 - **Area admin** dilindungi login berbasis JWT, terpisah dari situs publik.
 - **Rute API chat** (`src/app/api/chat`) berbasis Vercel AI SDK, memanggil endpoint Groq yang kompatibel OpenAI, sehingga pertanyaan pengunjung soal menu, jam buka, atau lokasi tetap terjawab tanpa perlu ada manusia yang online.
 - **Migrasi data lama**: `seed.js` dan `data/legacy-products.json` memuat katalog produk dari versi situs sebelumnya, sehingga riwayat produk tidak hilang saat situs dibangun ulang di Next.js.
-
-`legacy/vite-version/` adalah situs React dan Vite sebelumnya itu, digabung ke repositori ini beserta riwayat commit-nya sendiri, bukan dibuang saat versi Next.js menggantikannya.
 
 ### Teknologi
 
@@ -81,5 +76,4 @@ npm run dev
 src/app/              halaman dan rute API (admin, api/chat, api/data, blog, faq, ...)
 prisma/schema.prisma  model data
 data/                 data produk lama yang dipakai seed.js
-legacy/vite-version/  versi situs berbasis Vite sebelumnya, dengan riwayatnya sendiri
 ```
