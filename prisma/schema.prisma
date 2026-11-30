@@ -65,3 +65,38 @@ model SiteSettings {
   storyQuote  String   @default("Kesederhanaan yang dibalut dengan kehangatan premium.")
   updatedAt   DateTime @updatedAt
 }
+// Tiga tabel berikut dibuat otomatis oleh src/lib/tabel.ts.
+model KontenSitus {
+  id        String   @id
+  data      Json
+  updatedAt DateTime @default(now())
+}
+
+model Riwayat {
+  id        Int      @id @default(autoincrement())
+  waktu     DateTime @default(now())
+  jenis     String
+  aksi      String
+  objek     String?
+  ringkasan String
+  sebelum   Json?
+  sesudah   Json?
+  ip        String?
+  perangkat String?
+  lokasi    String?
+
+  @@index([waktu])
+}
+
+model Kunjungan {
+  id        Int      @id @default(autoincrement())
+  waktu     DateTime @default(now())
+  kejadian  String
+  halaman   String
+  rinci     String?
+  rujukan   String?
+  perangkat String?
+  lokasi    String?
+
+  @@index([waktu])
+}

@@ -6,6 +6,9 @@ import { createClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { getSession } from '@/lib/auth'
 import { nomorWa } from '@/lib/toko'
+import { catat } from '@/lib/riwayat'
+import { siapkanTabel } from '@/lib/tabel'
+import { rapikanKonten } from '@/lib/konten'
 
 // Server action bisa dipanggil dari alamat mana pun, jadi tiap perubahan memeriksa sesi sendiri.
 async function requireAdmin() {
@@ -15,11 +18,13 @@ async function requireAdmin() {
 
 type Hasil = { error?: string; success?: boolean }
 
-// Menjalankan perubahan: periksa sesi, simpan, segarkan halaman, dan ubah galat jadi kalimat yang bisa dipahami.
-async function ubah(kerja: () => Promise<unknown>): Promise<Hasil> {
+type Jejak = { jenis: string; aksi: string; objek?: string | null; ringkasan: string; sebelum?: unknown; sesudah?: unknown }
+
+// Menjalankan perubahan: periksa sesi, simpan, catat ke riwayat, segarkan halaman, dan ubah galat jadi kalimat yang bisa dipahami.
+async function ubah(kerja: () => Promise<Jejak>): Promise<Hasil> {
   try {
     await requireAdmin()
-    await kerja()
+    await catat(await kerja())
     revalidatePath('/', 'layout')
     return { success: true }
   } catch (error: any) {
@@ -89,16 +94,30 @@ export async function getProducts() {
   }
 }
 export async function createProduct(formData: FormData) {
-  return ubah(async () => prisma.product.create({ data: await dataProduk(formData) }))
+  return ubah(async () => {
+    const r = await prisma.product.create({ data: await dataProduk(formData) })
+    return { jenis: 'produk', aksi: 'tambah', objek: r.id, ringkasan: `Menambah produk ${r.name}`, sesudah: r }
+  })
 }
 export async function updateProduct(id: string, formData: FormData) {
-  return ubah(async () => prisma.product.update({ where: { id }, data: await dataProduk(formData) }))
+  return ubah(async () => {
+    const sebelum = await prisma.product.findUnique({ where: { id } })
+    const r = await prisma.product.update({ where: { id }, data: await dataProduk(formData) })
+    return { jenis: 'produk', aksi: 'ubah', objek: id, ringkasan: `Mengubah produk ${r.name}`, sebelum, sesudah: r }
+  })
 }
 export async function setProductAvailable(id: string, available: boolean) {
-  return ubah(() => prisma.product.update({ where: { id }, data: { available: available === true } }))
+  return ubah(async () => {
+    const sebelum = await prisma.product.findUnique({ where: { id } })
+    const r = await prisma.product.update({ where: { id }, data: { available: available === true } })
+    return { jenis: 'produk', aksi: 'stok', objek: id, ringkasan: `${r.name} ditandai ${r.available ? 'tersedia' : 'habis'}`, sebelum, sesudah: r }
+  })
 }
 export async function deleteProduct(id: string) {
-  return ubah(() => prisma.product.delete({ where: { id } }))
+  return ubah(async () => {
+    const r = await prisma.product.delete({ where: { id } })
+    return { jenis: 'produk', aksi: 'hapus', objek: id, ringkasan: `Menghapus produk ${r.name}`, sebelum: r }
+  })
 }
 
 // -- Testimonials --
@@ -119,13 +138,23 @@ export async function getTestimonials() {
   }
 }
 export async function createTestimonial(formData: FormData) {
-  return ubah(async () => prisma.testimonial.create({ data: dataTestimoni(formData) }))
+  return ubah(async () => {
+    const r = await prisma.testimonial.create({ data: dataTestimoni(formData) })
+    return { jenis: 'testimoni', aksi: 'tambah', objek: r.id, ringkasan: `Menambah testimoni ${r.name}`, sesudah: r }
+  })
 }
 export async function updateTestimonial(id: string, formData: FormData) {
-  return ubah(async () => prisma.testimonial.update({ where: { id }, data: dataTestimoni(formData) }))
+  return ubah(async () => {
+    const sebelum = await prisma.testimonial.findUnique({ where: { id } })
+    const r = await prisma.testimonial.update({ where: { id }, data: dataTestimoni(formData) })
+    return { jenis: 'testimoni', aksi: 'ubah', objek: id, ringkasan: `Mengubah testimoni ${r.name}`, sebelum, sesudah: r }
+  })
 }
 export async function deleteTestimonial(id: string) {
-  return ubah(() => prisma.testimonial.delete({ where: { id } }))
+  return ubah(async () => {
+    const r = await prisma.testimonial.delete({ where: { id } })
+    return { jenis: 'testimoni', aksi: 'hapus', objek: id, ringkasan: `Menghapus testimoni ${r.name}`, sebelum: r }
+  })
 }
 
 // -- Promo --
@@ -147,7 +176,8 @@ export async function upsertPromo(formData: FormData) {
     }).refine((p) => !p.active || (p.title && p.description), 'Isi judul dan keterangan sebelum promo ditayangkan.')
       .parse({ active: formData.get('active') === 'on', title: isian(formData, 'title'), description: isian(formData, 'description'), validUntil: isian(formData, 'validUntil') })
     const lama = await prisma.promo.findFirst()
-    return lama ? prisma.promo.update({ where: { id: lama.id }, data }) : prisma.promo.create({ data })
+    const r = lama ? await prisma.promo.update({ where: { id: lama.id }, data }) : await prisma.promo.create({ data })
+    return { jenis: 'promo', aksi: lama ? 'ubah' : 'tambah', objek: r.id, ringkasan: r.active ? `Menayangkan promo ${r.title}` : 'Menyimpan promo (tidak tayang)', sebelum: lama, sesudah: r }
   })
 }
 
@@ -168,8 +198,37 @@ export async function updateSiteSettings(formData: FormData) {
       instagram: teks('Instagram', 60).transform((v) => v.replace(/^@/, '')),
       hours: teks('Jam buka', 100),
       address: teks('Alamat', 300),
-      storyQuote: z.string().trim().max(300, 'Kutipan terlalu panjang'),
-    }).parse(Object.fromEntries(['phone', 'email', 'instagram', 'hours', 'address', 'storyQuote'].map((k) => [k, isian(formData, k)])))
-    return prisma.siteSettings.upsert({ where: { id: 'global' }, update: data, create: { id: 'global', ...data } })
+    }).parse(Object.fromEntries(['phone', 'email', 'instagram', 'hours', 'address'].map((k) => [k, isian(formData, k)])))
+    const sebelum = await prisma.siteSettings.findUnique({ where: { id: 'global' } })
+    const r = await prisma.siteSettings.upsert({ where: { id: 'global' }, update: data, create: { id: 'global', storyQuote: '', ...data } })
+    return { jenis: 'info', aksi: 'ubah', objek: 'global', ringkasan: 'Mengubah info toko', sebelum, sesudah: r }
   })
+}
+
+// -- Konten dan tampilan --
+export async function simpanKonten(konten: unknown) {
+  return ubah(async () => {
+    if (JSON.stringify(konten ?? null).length > 150_000) throw new Error('Isi terlalu besar.')
+    const data = rapikanKonten(konten)
+    await siapkanTabel()
+    const lama = await prisma.kontenSitus.findUnique({ where: { id: 'utama' } })
+    const sebelum = rapikanKonten(lama?.data)
+    await prisma.kontenSitus.upsert({ where: { id: 'utama' }, update: { data, updatedAt: new Date() }, create: { id: 'utama', data } })
+    const berubah = Object.keys(data).filter((k) => JSON.stringify((data as any)[k]) !== JSON.stringify((sebelum as any)[k]))
+    return { jenis: 'konten', aksi: 'pasang', objek: 'utama', ringkasan: `Memasang perubahan konten${berubah.length ? ': ' + berubah.join(', ') : ' (tanpa perbedaan)'}`, sebelum, sesudah: data }
+  })
+}
+
+// Mengunggah satu foto untuk dipakai di konten.
+export async function unggahFoto(formData: FormData): Promise<{ url?: string; error?: string }> {
+  try {
+    await requireAdmin()
+    const file = formData.get('file')
+    if (!(file instanceof File) || !file.size) throw new Error('Pilih foto dulu.')
+    const url = await simpanFoto(file)
+    await catat({ jenis: 'foto', aksi: 'unggah', ringkasan: `Mengunggah foto ${file.name.slice(0, 80)}`, sesudah: { url } })
+    return { url }
+  } catch (error: any) {
+    return { error: error.message || 'Foto gagal diunggah.' }
+  }
 }

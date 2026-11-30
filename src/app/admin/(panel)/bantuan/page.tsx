@@ -1,4 +1,7 @@
 const BAGIAN: [string, string[]][] = [
+  ["Mengubah teks, foto, warna, atau susunan halaman", ["Buka Konten dan tampilan, pilih bagian, ubah isinya. Pratinjau di samping (atau tombol Pratinjau) berubah seketika.", "Perubahan masih berupa draf di perangkat ini. Tekan Pasang ke situs agar tayang."]],
+  ["Salah ubah", ["Buka Riwayat, cari catatannya, lalu tekan Pulihkan.", "Draf yang belum dipasang bisa dibuang dengan Buang draf."]],
+  ["Melihat siapa yang masuk admin", ["Buka Riwayat, pilih Log masuk. Percobaan gagal dari lokasi yang tidak dikenal berarti kata sandi sebaiknya diganti."]],
   ["Menambah atau mengubah produk", ["Buka Produk, tekan Tambah produk (atau Ubah pada produk yang ada).", "Isi nama, jenis, harga, berat, dan catatan rasa. Pilih foto (maksimal 3 MB).", "Tekan Simpan produk. Perubahan langsung tampil di situs."]],
   ["Stok habis", ["Tekan Tandai habis pada produk itu. Foto menjadi abu-abu dan tombolnya berubah menjadi Tanya stok.", "Tekan Tandai tersedia bila stok sudah ada."]],
   ["Promo", ["Isi judul dan keterangan, centang Tayangkan promo di situs, lalu simpan.", "Hilangkan centang bila promo selesai."]],
