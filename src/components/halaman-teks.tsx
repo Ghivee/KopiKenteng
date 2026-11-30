@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { InfoToko } from "@/lib/toko";
 import SiteFooter from "./site-footer";
+import { bacaKonten } from "@/lib/konten-server";
 
 // Rangka halaman bacaan (syarat, privasi).
-export default function HalamanTeks({ judul, toko, bagian }: { judul: string; toko: InfoToko; bagian: { judul: string; isi: React.ReactNode }[] }) {
+export default async function HalamanTeks({ judul, toko, bagian }: { judul: string; toko: InfoToko; bagian: { judul: string; isi: React.ReactNode }[] }) {
+  const konten = await bacaKonten();
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-border">
@@ -25,7 +27,7 @@ export default function HalamanTeks({ judul, toko, bagian }: { judul: string; to
           </section>
         ))}
       </main>
-      <SiteFooter toko={toko} />
+      <SiteFooter toko={toko} konten={konten} />
     </div>
   );
 }

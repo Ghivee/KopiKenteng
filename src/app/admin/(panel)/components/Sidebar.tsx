@@ -3,14 +3,18 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { keluar } from "../../keluar";
 
 const MENU = [
   { href: "/admin", label: "Beranda admin" },
+  { href: "/admin/konten", label: "Konten dan tampilan" },
   { href: "/admin/products", label: "Produk" },
   { href: "/admin/promo", label: "Promo" },
   { href: "/admin/testimonials", label: "Testimoni" },
   { href: "/admin/settings", label: "Info toko" },
+  { href: "/admin/pengunjung", label: "Pengunjung" },
+  { href: "/admin/riwayat", label: "Riwayat" },
   { href: "/admin/bantuan", label: "Bantuan" },
 ];
 
@@ -21,7 +25,7 @@ export default function Sidebar() {
   const aktif = (href: string) => (href === "/admin" ? path === href : path?.startsWith(href));
 
   return (
-    <header onKeyDown={(e) => e.key === "Escape" && setBuka(false)} className="sticky top-0 z-30 border-b border-border bg-card md:h-[100dvh] md:w-60 md:shrink-0 md:border-b-0 md:border-r">
+    <header onKeyDown={(e) => e.key === "Escape" && setBuka(false)} className="sticky top-0 z-30 border-b border-border bg-card md:h-[100dvh] md:w-60 md:overflow-y-auto md:shrink-0 md:border-b-0 md:border-r">
       <div className="flex h-16 items-center justify-between px-5">
         <Link href="/admin" className="flex min-h-11 items-center gap-3 font-semibold">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,7 +37,10 @@ export default function Sidebar() {
       <div id="menu-admin" className={`${buka ? "block" : "hidden"} px-3 pb-4 md:block`}>
         <nav aria-label="Menu admin">
           {MENU.map((m) => (
-            <Link key={m.href} href={m.href} aria-current={aktif(m.href) ? "page" : undefined} className={`flex min-h-11 items-center rounded-lg px-3 text-sm ${aktif(m.href) ? "bg-primary font-semibold text-primary-foreground" : "hover:bg-muted"}`}>{m.label}</Link>
+            <Link key={m.href} href={m.href} aria-current={aktif(m.href) ? "page" : undefined} className={`relative flex min-h-11 items-center rounded-lg px-3 text-sm ${aktif(m.href) ? "font-semibold text-primary-foreground" : "transition-transform hover:translate-x-0.5 hover:bg-muted"}`}>
+              {aktif(m.href) && <motion.span layoutId="menu-aktif" className="absolute inset-0 rounded-lg bg-primary" transition={{ type: "spring", stiffness: 320, damping: 30 }} />}
+              <span className="relative">{m.label}</span>
+            </Link>
           ))}
         </nav>
         <div className="mt-4 border-t border-border pt-3">

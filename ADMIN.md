@@ -55,6 +55,10 @@ Vercel > proyek **kopi-kenteng** > **Settings > Environment Variables** (lingkun
 
 Setelah semua diisi: **Deployments**, menu titik tiga pada deploy teratas, **Redeploy**.
 
+### Tabel riwayat
+
+Tabel `KontenSitus`, `Riwayat`, dan `Kunjungan` dibuat otomatis saat pertama dipakai. Tidak ada SQL yang perlu dijalankan.
+
 ### c. Isi awal
 
 Setelah database tersambung, situs menampilkan isi database. Bila daftar produk kosong, masukkan produk lewat menu **Produk**.
@@ -62,10 +66,13 @@ Setelah database tersambung, situs menampilkan isi database. Bila daftar produk 
 ## 2. Pemakaian sehari-hari
 
 1. Buka https://kopikenteng.vercel.app/admin dan masukkan kata sandi. Sesi berlaku satu hari sejak halaman admin terakhir dibuka.
-2. **Produk**: tambah, ubah, hapus, atau tandai stok habis.
-3. **Promo**: isi, centang tayangkan, simpan. Hilangkan centang bila selesai.
-4. **Testimoni**: hanya ucapan pembeli asli.
-5. **Info toko**: nomor WhatsApp, jam buka, alamat, Instagram, email, kutipan.
-6. Tekan **Keluar** bila memakai perangkat orang lain.
+2. **Konten dan tampilan**: teks, foto, warna, susunan halaman, FAQ, dan asisten AI. Lihat pratinjau, lalu **Pasang ke situs**.
+3. **Pengunjung**: kunjungan, tombol pesan, dan pertanyaan ke asisten (90 hari), bisa diunduh.
+4. **Riwayat**: semua perubahan dan log masuk; perubahan bisa **dipulihkan**.
+5. **Produk**: tambah, ubah, hapus, atau tandai stok habis.
+6. **Promo**: isi, centang tayangkan, simpan. Hilangkan centang bila selesai.
+7. **Testimoni**: hanya ucapan pembeli asli.
+8. **Info toko**: nomor WhatsApp, jam buka, alamat, Instagram, email.
+9. Tekan **Keluar** bila memakai perangkat orang lain.
 
 Halaman **Bantuan** di admin berisi langkah saat ada masalah.

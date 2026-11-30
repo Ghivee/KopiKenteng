@@ -16,7 +16,7 @@ The website for Kopi Kenteng, a local coffee brand: a product catalogue with ord
 
 Next.js, TypeScript, Tailwind CSS, shadcn/ui, Prisma with PostgreSQL, Supabase, the Vercel AI SDK for the chat feature.
 
-Admin guide (Indonesian): [ADMIN.md](ADMIN.md).
+The admin area edits every piece of page content with a live preview, keeps a 90-day change and sign-in history with restore, and shows visitor statistics. Admin guide (Indonesian): [ADMIN.md](ADMIN.md).
 
 ## Getting started
 

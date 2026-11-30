@@ -14,6 +14,7 @@ export default async function PrivacyPolicyPage() {
       { judul: "Kegunaannya", isi: <p>Untuk memproses dan mengirim pesanan, mengabari status pesanan, dan memberi info promo bila Anda bersedia.</p> },
       { judul: "Pihak lain", isi: <p>Data tidak dijual atau disewakan. Nama, alamat, dan nomor telepon diteruskan ke jasa kirim hanya untuk mengantar pesanan.</p> },
       { judul: "Tanya jawab otomatis", isi: <p>Bila fitur tanya jawab di situs aktif, pertanyaan yang Anda ketik diproses layanan AI pihak ketiga (Groq). Jangan tulis data pribadi di sana.</p> },
+      { judul: "Catatan kunjungan", isi: <p>Situs mencatat halaman yang dibuka, tombol pesan yang ditekan, jenis perangkat, kota perkiraan, dan situs asal, tanpa alamat IP dan tanpa cookie pelacak. Catatan dihapus setelah 90 hari.</p> },
       { judul: "Pertanyaan", isi: <p>Hubungi {toko.email}.</p> },
     ]} />
   );

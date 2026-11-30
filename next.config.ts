@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   // Alamat halaman situs lama tetap jalan.
   async redirects() {
     return [
-      ["/index.html", "/"], ["/product.html", "/#katalog"], ["/faq.html", "/#cara-pesan"], ["/faq", "/#cara-pesan"], ["/blog", "/"],
+      ["/index.html", "/"], ["/product.html", "/#katalog"], ["/faq.html", "/faq"], ["/blog", "/"],
       ["/privacy-policy.html", "/privacy-policy"], ["/syarat-ketentuan.html", "/syarat-ketentuan"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
