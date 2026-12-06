@@ -220,10 +220,10 @@ function Katalog({ products }: { products: Product[] }) {
             <AnimatePresence mode="popLayout">
               {tampil.map((p, i) => (
                 <motion.li layout key={p.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} exit={{ opacity: 0, scale: 0.94 }} whileHover={{ y: -6 }} transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: LEMBUT }} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:border-kopi-gold hover:shadow-xl">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-muted">
                     {p.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.image} alt={p.name} width={800} height={600} loading="lazy" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 ${p.available ? "" : "grayscale"}`} />
+                      <img src={p.image} alt={p.name} width={800} height={1000} loading="lazy" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${p.available ? "" : "grayscale"}`} />
                     ) : <p className="flex h-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground"><Coffee aria-hidden="true" className="h-8 w-8" />Foto menyusul</p>}
                     {(!p.available || p.badge) && <span className="absolute left-3 top-3 rounded-full bg-kopi-brown px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">{p.available ? p.badge : "Stok habis"}</span>}
                     <span className="absolute right-3 top-3 rounded-full border border-border bg-background/90 px-3 py-1 text-[11px] font-medium">{p.category}</span>

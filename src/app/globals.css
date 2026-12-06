@@ -187,4 +187,5 @@ body, header, section, footer { transition: background-color 0.45s ease, border-
 .jawaban ol { list-style: decimal; padding-left: 1.1rem; }
 .mengetik > :last-child::after { content: ""; display: inline-block; width: 7px; height: 1em; margin-left: 3px; vertical-align: -2px; background: var(--accent); border-radius: 2px; animation: kursor 0.8s steps(1) infinite; }
 @keyframes kursor { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .kilau { color: var(--foreground); background: none; } }
+.skel { background: linear-gradient(90deg, color-mix(in srgb, var(--foreground) 8%, transparent) 25%, color-mix(in srgb, var(--foreground) 18%, transparent) 50%, color-mix(in srgb, var(--foreground) 8%, transparent) 75%); background-size: 250% 100%; animation: kilau 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } .kilau { color: var(--foreground); background: none; } }
