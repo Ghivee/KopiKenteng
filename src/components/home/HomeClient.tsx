@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useScroll } from "framer-motion";
 import { ArrowRight, ChevronDown, Clock, Coffee, Instagram, Mail, MapPin, Menu, MessageCircle, Moon, Phone, Star, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { InfoToko, linkWa, rupiah } from "@/lib/toko";
@@ -34,21 +34,24 @@ function Navbar() {
   const [buka, setBuka] = useState(false);
   const [aktif, setAktif] = useState("");
   const { scrollYProgress } = useScroll();
-  const panjang = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
   const tautan = konten.urutan.filter((id) => NAMA_NAV[id] && konten.tampil[id as keyof Konten["tampil"]]).map((id) => ({ id, label: NAMA_NAV[id] }));
 
   useEffect(() => {
+    // Dibatasi satu kali per frame; posisi bagian dibaca sekali, bukan setiap gulir.
+    let frame = 0;
     const geser = () => {
+      frame = 0;
       setTurun(window.scrollY > 60);
       let kini = "";
       for (const el of document.querySelectorAll<HTMLElement>("main section[id]")) if (el.getBoundingClientRect().top <= window.innerHeight * 0.4) kini = el.id;
       setAktif(kini);
     };
+    const jadwal = () => { if (!frame) frame = requestAnimationFrame(geser); };
     const tombol = (e: KeyboardEvent) => e.key === "Escape" && setBuka(false);
     geser();
-    window.addEventListener("scroll", geser, { passive: true });
+    window.addEventListener("scroll", jadwal, { passive: true });
     window.addEventListener("keydown", tombol);
-    return () => { window.removeEventListener("scroll", geser); window.removeEventListener("keydown", tombol); };
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", jadwal); window.removeEventListener("keydown", tombol); };
   }, []);
 
   const padat = turun || buka;
@@ -56,7 +59,7 @@ function Navbar() {
   const ikon = `inline-flex h-11 w-11 items-center justify-center rounded-full ${warna}`;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 border-b ${padat ? "border-border bg-background/95 backdrop-blur-md" : "border-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b ${padat ? "border-border bg-background" : "border-transparent"}`}>
       <div className={`${WADAH} flex h-[70px] items-center justify-between`}>
         <a href="#beranda" className="flex min-h-11 items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -88,7 +91,7 @@ function Navbar() {
           </button>
         </div>
       </div>
-      <motion.div aria-hidden="true" style={{ scaleX: panjang }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-kopi-gold" />
+      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-kopi-gold" />
       <AnimatePresence>
         {buka && (
           <motion.nav id="menu-hp" aria-label="Utama" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: LEMBUT }} className="overflow-hidden md:hidden">
@@ -105,32 +108,34 @@ function Navbar() {
 
 function Pembuka({ pertama }: { pertama?: string }) {
   const { konten: { pembuka: p }, toko } = useIsi();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const geserFoto = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const pudar = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const baris = { awal: { opacity: 0, y: 34, filter: "blur(8px)" }, jadi: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease: LEMBUT } } };
-  const kata = (teks: string) => teks.split(" ").filter(Boolean).map((k, i) => <motion.span key={i} variants={baris} className="mr-[0.25em] inline-block">{k}</motion.span>);
+  const masuk = (jeda: number) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay: jeda, ease: LEMBUT } });
 
   return (
-    <section ref={ref} id="beranda" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
-      <motion.div style={{ y: geserFoto }} className="absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {p.gambar && <motion.img src={p.gambar} alt="" width={1344} height={768} fetchPriority="high" initial={{ scale: 1.14 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: LEMBUT }} className="h-full w-full object-cover" />}
-      </motion.div>
-      <div className="hero-overlay absolute inset-0" />
-      <motion.div style={{ opacity: pudar }} initial="awal" animate="jadi" variants={{ jadi: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } } }} className="relative z-10 mx-auto max-w-3xl px-5 pb-10 pt-24 text-center sm:px-8">
-        <motion.p variants={baris} className="font-[family-name:var(--font-poppins)] text-xs font-medium uppercase tracking-[0.2em] text-kopi-gold-light sm:text-sm">{p.kicker}</motion.p>
-        <h1 className={`${JUDUL} mt-5 text-4xl leading-[1.1] text-white sm:text-6xl lg:text-7xl`}>
-          {kata(p.judul)}<span className="text-kopi-gold-light">{kata(p.sorot)}</span>
-        </h1>
-        <motion.p variants={baris} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{p.isi}</motion.p>
-        <motion.div variants={baris} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="#katalog" className={`${PIL} w-full bg-kopi-gold-light text-kopi-brown hover:brightness-110 sm:w-auto`}>{p.tombolUtama}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
-          <a href={linkWa(toko.phone, "Halo Kopi Kenteng, saya mau tanya.")} {...LUAR} className={`${PIL} w-full border border-white/50 text-white hover:bg-white/10 sm:w-auto`}>{p.tombolKedua}</a>
-        </motion.div>
-      </motion.div>
-      {pertama && <a href={`#${pertama}`} aria-label="Gulir ke bawah" className="absolute bottom-6 left-1/2 z-10 inline-flex h-11 w-11 -translate-x-1/2 items-center justify-center text-white/60 hover:text-white"><ChevronDown aria-hidden="true" className="h-5 w-5" /></a>}
+    <section id="beranda" className="relative flex min-h-[100svh] items-center overflow-hidden bg-kopi-brown">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="text-center lg:text-left">
+          <motion.p {...masuk(0)} className="font-[family-name:var(--font-poppins)] text-xs font-medium uppercase tracking-[0.2em] text-kopi-gold-light sm:text-sm">{p.kicker}</motion.p>
+          <motion.h1 {...masuk(0.06)} className={`${JUDUL} mt-5 text-4xl leading-[1.1] text-white sm:text-6xl`}>
+            {p.judul} <span className="text-kopi-gold-light">{p.sorot}</span>
+          </motion.h1>
+          <motion.p {...masuk(0.12)} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg lg:mx-0">{p.isi}</motion.p>
+          <motion.div {...masuk(0.18)} className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <a href="#katalog" className={`${PIL} w-full bg-kopi-gold-light text-kopi-brown hover:brightness-110 sm:w-auto`}>{p.tombolUtama}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+            <a href={linkWa(toko.phone, "Halo Kopi Kenteng, saya mau tanya.")} {...LUAR} className={`${PIL} w-full border border-white/40 text-white hover:bg-white/10 sm:w-auto`}>{p.tombolKedua}</a>
+          </motion.div>
+        </div>
+        {p.gambar && (
+          <motion.div {...masuk(0.1)} className="relative mx-auto w-full max-w-[22rem] lg:max-w-none">
+            <div className="grid grid-cols-2 items-end gap-3 sm:gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.gambar} alt="Kemasan Kopi Kenteng" width={800} height={1000} fetchPriority="high" decoding="async" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {p.gambarKedua && <img src={p.gambarKedua} alt="Kemasan Kopi Kenteng Arabika" width={800} height={1000} decoding="async" className="mb-10 aspect-[4/5] w-full rounded-2xl object-cover" />}
+            </div>
+          </motion.div>
+        )}
+      </div>
+      {pertama && <a href={`#${pertama}`} aria-label="Gulir ke bawah" className="absolute bottom-4 left-1/2 z-10 hidden h-11 w-11 -translate-x-1/2 items-center justify-center text-white/60 hover:text-white sm:inline-flex"><ChevronDown aria-hidden="true" className="h-5 w-5" /></a>}
     </section>
   );
 }
@@ -156,16 +161,13 @@ function Keunggulan() {
 
 function Cerita() {
   const { konten: { cerita: c } } = useIsi();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   return (
     <section id="cerita" className="scroll-mt-16 py-20 sm:py-28">
       <div className={`${WADAH} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
         <Muncul>
-          <div ref={ref} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {c.gambar && <motion.img style={{ y, scale: 1.18 }} src={c.gambar} alt={c.judul} width={1200} height={900} loading="lazy" className="h-full w-full object-cover" />}
+            {c.gambar && <img src={c.gambar} alt={c.judul} width={1200} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_40%]" />}
           </div>
         </Muncul>
         <Muncul jeda={0.15}>
@@ -216,14 +218,13 @@ function Katalog({ products }: { products: Product[] }) {
             <p className="text-sm text-muted-foreground">Produk belum tersedia. <a href={linkWa(toko.phone, "Halo, kopi apa saja yang tersedia?")} {...LUAR} className="font-semibold text-accent underline">Tanyakan lewat WhatsApp</a>.</p>
           </div>
         ) : (
-          <motion.ul layout className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {tampil.map((p, i) => (
-                <motion.li layout key={p.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} exit={{ opacity: 0, scale: 0.94 }} whileHover={{ y: -6 }} transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: LEMBUT }} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:border-kopi-gold hover:shadow-xl">
+          <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {tampil.map((p, i) => (
+                <motion.li key={p.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.45, delay: (i % 3) * 0.06, ease: LEMBUT }} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-kopi-gold">
                   <div className="relative aspect-[4/5] overflow-hidden bg-muted">
                     {p.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.image} alt={p.name} width={800} height={1000} loading="lazy" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${p.available ? "" : "grayscale"}`} />
+                      <img src={p.image} alt={p.name} width={800} height={1000} loading="lazy" decoding="async" className={`h-full w-full object-cover ${p.available ? "" : "grayscale"}`} />
                     ) : <p className="flex h-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground"><Coffee aria-hidden="true" className="h-8 w-8" />Foto menyusul</p>}
                     {(!p.available || p.badge) && <span className="absolute left-3 top-3 rounded-full bg-kopi-brown px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">{p.available ? p.badge : "Stok habis"}</span>}
                     <span className="absolute right-3 top-3 rounded-full border border-border bg-background/90 px-3 py-1 text-[11px] font-medium">{p.category}</span>
@@ -243,8 +244,7 @@ function Katalog({ products }: { products: Product[] }) {
                   </div>
                 </motion.li>
               ))}
-            </AnimatePresence>
-          </motion.ul>
+          </ul>
         )}
       </div>
     </section>

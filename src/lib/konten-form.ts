@@ -8,7 +8,7 @@ export const FORMULIR: { id: string; judul: string; ket: string; isian: Isian[] 
   { id: "pembuka", judul: "Pembuka", ket: "Layar pertama yang dilihat pengunjung.", isian: [
     { kunci: "kicker", label: "Tulisan kecil di atas judul" }, { kunci: "judul", label: "Judul, bagian putih" }, { kunci: "sorot", label: "Judul, bagian berwarna" },
     { kunci: "isi", label: "Kalimat pendukung", jenis: "area" }, { kunci: "tombolUtama", label: "Tombol utama" }, { kunci: "tombolKedua", label: "Tombol kedua" },
-    { kunci: "gambar", label: "Foto latar", jenis: "gambar" }] },
+    { kunci: "gambar", label: "Foto utama", jenis: "gambar" }, { kunci: "gambarKedua", label: "Foto kedua", jenis: "gambar" }] },
   { id: "keunggulan", judul: "Keunggulan", ket: "Kotak bernomor di bawah pembuka.", isian: [
     { kunci: "butir", label: "Butir", jenis: "daftar", satuan: "butir", isi: [{ kunci: "judul", label: "Judul" }, { kunci: "isi", label: "Keterangan", jenis: "area" }] }] },
   { id: "cerita", judul: "Cerita", ket: "Filosofi dan kutipan pemilik.", isian: [

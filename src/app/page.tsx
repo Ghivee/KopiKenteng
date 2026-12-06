@@ -7,11 +7,12 @@ import { kunciGroq } from "@/lib/groq";
 import { bacaKonten } from "@/lib/konten-server";
 import type { Metadata } from "next";
 
-export const revalidate = 0;
+// Halaman disimpan sebentar di server supaya cepat; simpanan dibersihkan saat admin mengubah isi.
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = await bacaKonten();
-  return { title: meta.judul, description: meta.deskripsi, openGraph: { title: meta.judul, description: meta.deskripsi, url: "/", siteName: "Kopi Kenteng", type: "website", locale: "id_ID", images: ["/images/hero-bg.jpg"] } };
+  return { title: meta.judul, description: meta.deskripsi, openGraph: { title: meta.judul, description: meta.deskripsi, url: "/", siteName: "Kopi Kenteng", type: "website", locale: "id_ID", images: ["/images/produk/robusta-depan.jpg"] } };
 }
 
 export default async function Page() {

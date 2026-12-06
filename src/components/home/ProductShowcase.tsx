@@ -17,7 +17,7 @@ export default function ProductShowcase({ data }: { data: Konten["karakter"] }) 
 
   return (
     <section id="karakter" className="relative scroll-mt-16 overflow-hidden border-y border-border py-20 sm:py-28">
-      <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" animate={{ background: `radial-gradient(50% 60% at ${kiri ? 15 : 85}% 50%, color-mix(in srgb, var(--merek-emas) 18%, transparent), transparent 70%)` }} transition={{ duration: 1.1, ease: LEMBUT }} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(50% 60% at ${kiri ? 15 : 85}% 50%, color-mix(in srgb, var(--merek-emas) 14%, transparent), transparent 70%)` }} />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <Muncul className="mx-auto max-w-2xl text-center">
           <h2 className="font-[family-name:var(--font-poppins)] text-3xl font-bold tracking-tight sm:text-4xl">{data.judul}</h2>
@@ -33,15 +33,15 @@ export default function ProductShowcase({ data }: { data: Konten["karakter"] }) 
         </Muncul>
 
         <div className={`mt-14 flex flex-col items-center gap-12 md:gap-20 ${kiri ? "md:flex-row" : "md:flex-row-reverse"}`}>
-          <motion.div layout transition={{ duration: 0.8, ease: LEMBUT }} className="relative h-64 w-64 shrink-0 sm:h-96 sm:w-96">
-            <AnimatePresence mode="popLayout">
-              <motion.div key={pilih} className="absolute inset-0" initial={{ opacity: 0, scale: 0.85, rotate: kiri ? -14 : 14 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.7, ease: LEMBUT }}>
+          <div className="relative h-64 w-64 shrink-0 sm:h-96 sm:w-96">
+            <AnimatePresence initial={false}>
+              <motion.div key={pilih} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {jenis.gambar && <img src={jenis.gambar} alt={jenis.judul} width={800} height={800} loading="lazy" className="h-full w-full rounded-full border border-border object-cover p-2 shadow-2xl" />}
+                {jenis.gambar && <img src={jenis.gambar} alt={jenis.judul} width={800} height={800} loading="lazy" className="h-full w-full rounded-full border border-border object-cover p-2" />}
               </motion.div>
             </AnimatePresence>
-          </motion.div>
-          <motion.div layout transition={{ duration: 0.8, ease: LEMBUT }} className="w-full max-w-md">
+          </div>
+          <div className="w-full max-w-md">
             <AnimatePresence mode="wait">
               <motion.div key={pilih} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: LEMBUT }}>
                 <h3 className="font-[family-name:var(--font-poppins)] text-3xl font-bold tracking-tight sm:text-4xl">{jenis.judul}</h3>
@@ -65,7 +65,7 @@ export default function ProductShowcase({ data }: { data: Konten["karakter"] }) 
                 </dl>
               </motion.div>
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
 
         <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">
