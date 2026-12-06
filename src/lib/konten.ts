@@ -42,13 +42,13 @@ export const KONTEN_BAWAAN = {
       {
         nama: "Robusta", judul: "Robusta",
         isi: "Umumnya berkarakter kuat dan tebal, dengan nuansa earthy dan cokelat hitam. Sering dipakai untuk kopi susu dan espresso.",
-        gambar: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=800&q=80",
+        gambar: "/images/produk/robusta-depan.jpg",
         ukuran: [{ label: "Kafein", min: 2.0, maks: 2.5 }, { label: "Lemak", min: 7, maks: 10 }, { label: "Sukrosa (gula)", min: 3, maks: 7 }, { label: "Asam klorogenat", min: 7, maks: 14.4 }],
       },
       {
         nama: "Arabica", judul: "Arabica",
         isi: "Umumnya lebih halus dengan keasaman cerah dan aroma floral atau buah. Banyak dipilih untuk seduh manual.",
-        gambar: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80",
+        gambar: "/images/produk/arabika-depan.jpg",
         ukuran: [{ label: "Kafein", min: 1.0, maks: 1.5 }, { label: "Lemak", min: 15, maks: 17 }, { label: "Sukrosa (gula)", min: 5, maks: 9 }, { label: "Asam klorogenat", min: 4, maks: 8.4 }],
       },
     ],

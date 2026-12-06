@@ -6,7 +6,7 @@
     "tastingNotes": "[CONTOH — profil rasa singkat] Nuansa cokelat, caramel, dan sedikit asam buah yang menyegarkan",
     "price": 0,
     "weightGram": 200,
-    "image": "/images/product-arabica.jpg",
+    "image": "/images/produk/arabika-depan.jpg",
     "badge": "Best Seller",
     "available": true
   },
@@ -17,7 +17,7 @@
     "tastingNotes": "[CONTOH — profil rasa singkat] Body tebal, earthy, dan aftertaste cokelat yang khas",
     "price": 0,
     "weightGram": 200,
-    "image": "/images/product-robusta.jpg",
+    "image": "/images/produk/robusta-depan.jpg",
     "badge": null,
     "available": true
   },
@@ -28,7 +28,7 @@
     "tastingNotes": "[CONTOH — profil rasa singkat] Perpaduan Arabica & Robusta, seimbang dan mudah dinikmati",
     "price": 0,
     "weightGram": 200,
-    "image": "/images/product-blend.jpg",
+    "image": "/images/produk/green-bean.jpg",
     "badge": "Baru",
     "available": true
   }
