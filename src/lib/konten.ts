@@ -2,35 +2,36 @@
 // sampai pemilik menyimpan perubahan; yang disimpan menimpa nilai ini.
 export const KONTEN_BAWAAN = {
   meta: {
-    judul: "Kopi Kenteng | Kemurnian Biji Kopi Pilihan",
-    deskripsi: "Biji kopi Arabica, Robusta, dan green bean asal Banjarnegara. Lihat katalog dan pesan lewat WhatsApp.",
+    judul: "Kopi Kenteng | Kopi Arabica, Robusta, dan Natural Banjarnegara",
+    deskripsi: "Kopi Arabica, Robusta, dan Natural asal Banjarnegara. Lihat harga dan pesan lewat WhatsApp.",
   },
   tema: { emas: "#c2955c", emasMuda: "#e6bd85", cokelat: "#2b1708" },
   tampil: { keunggulan: true, cerita: true, karakter: true, katalog: true, testimoni: true, kontak: true },
   urutan: ["keunggulan", "cerita", "karakter", "katalog", "testimoni", "kontak"],
   pembuka: {
-    kicker: "Kopi Nusantara Premium · Banjarnegara",
-    judul: "Kemurnian Biji Kopi,",
-    sorot: "Langsung di Genggaman",
-    isi: "Dipanggang dalam batch kecil. Dikirim segar. Untuk mereka yang paham kualitas.",
-    tombolUtama: "Lihat Koleksi",
+    kicker: "Banjarnegara, Jawa Tengah",
+    judul: "Kopi dari Banjarnegara,",
+    sorot: "dikemas rumahan.",
+    isi: "Pilih Arabica, Robusta, atau Natural. Tanya stok dan pesan langsung lewat WhatsApp.",
+    tombolUtama: "Lihat Kopi",
     tombolKedua: "Hubungi Kami",
-    gambar: "/images/hero-bg.jpg",
+    gambar: "/images/produk/robusta-depan.jpg",
+    gambarKedua: "/images/produk/arabika-depan.jpg",
   },
   keunggulan: {
     butir: [
-      { judul: "Sumber Jelas", isi: "100% biji kopi dataran tinggi Banjarnegara, Jawa Tengah" },
-      { judul: "Fresh Roast", isi: "Disangrai manual, per batch kecil, untuk menjaga aroma terbaik" },
-      { judul: "Terpercaya", isi: "Dipercaya pelanggan setia dari seluruh Indonesia" },
+      { judul: "Asal Banjarnegara", isi: "Biji kopi dari Banjarnegara, Jawa Tengah." },
+      { judul: "Produk rumahan", isi: "Dikemas sendiri dalam kemasan kecil, berlabel PIRT." },
+      { judul: "Pesan langsung", isi: "Tanya stok dan harga lewat WhatsApp, bayar dengan transfer." },
     ],
   },
   cerita: {
-    kicker: "Filosofi Kami",
-    judul: "Bukan Sekadar Kopi. Sebuah Dedikasi.",
-    isi: "Di Kopi Kenteng, kami percaya bahwa setiap cangkir kopi bercerita. Dari dataran tinggi yang sejuk hingga proses roasting yang teliti, kami menjaga warisan rasa untuk memastikan Anda menikmati kekayaan kopi Indonesia seutuhnya.",
-    kutipan: "Kopi bukan sekadar minuman, ia adalah cara kami berbagi kehangatan dengan Anda.",
-    oleh: "Owner Kopi Kenteng",
-    gambar: "/images/brand-story.jpg",
+    kicker: "Tentang Kami",
+    judul: "Kopi Kenteng",
+    isi: "Kopi Kenteng adalah usaha kopi rumahan dari Banjarnegara. Kami menjual kopi Arabica dan Robusta dalam kemasan kecil, serta biji Natural. Cerita lengkap pemilik bisa diisi dari menu Konten di admin.",
+    kutipan: "",
+    oleh: "",
+    gambar: "/images/produk/robusta-belakang.jpg",
   },
   karakter: {
     judul: "Kenali Kopi Anda",
@@ -53,7 +54,7 @@ export const KONTEN_BAWAAN = {
       },
     ],
   },
-  katalog: { kicker: "Koleksi", judul: "Varian Pilihan", isi: "Biji kopi unggulan untuk setiap selera dan metode penyeduhan." },
+  katalog: { kicker: "Katalog", judul: "Pilih kopi Anda", isi: "Harga dan stok mengikuti data terbaru. Pesan lewat WhatsApp." },
   testimoni: { kicker: "Testimoni", judul: "Kata Mereka", kosong: "Testimoni akan ditampilkan di sini." },
   kontak: { kicker: "Kontak", judul: "Hubungi Kami", peta: "https://maps.app.goo.gl/CQx1vkLC66iJLccg6", cariPeta: "Banjarnegara, Jawa Tengah" },
   faq: {
@@ -65,11 +66,11 @@ export const KONTEN_BAWAAN = {
       { tanya: "Apakah Kopi Kenteng membuka sistem dropship atau reseller?", jawab: "Untuk saat ini Anda dapat menghubungi admin kami di WhatsApp untuk mendiskusikan peluang kerja sama." },
     ],
   },
-  footer: { isi: "Biji kopi premium asal Banjarnegara, dipanggang dengan dedikasi.", penutup: "Made with care in Banjarnegara." },
+  footer: { isi: "Kopi Arabica, Robusta, dan Natural dari Banjarnegara.", penutup: "Banjarnegara, Jawa Tengah." },
   asisten: {
     aktif: true,
     nama: "Asisten AI Kenteng",
-    sapaan: "Halo! Saya asisten AI Kopi Kenteng. Ceritakan cara Anda biasa menyeduh atau rasa yang Anda suka, nanti saya bantu pilihkan kopinya.",
+    sapaan: "Halo, saya asisten AI Kopi Kenteng. Tanyakan pilihan kopi, cara seduh, atau cara memesan.",
     pertanyaan: ["Kopi mana yang cocok untuk kopi susu?", "Apa bedanya Robusta dan Arabica?", "Cara memesan?", "Cara seduh V60?"],
     pengetahuan: "Robusta: umumnya kuat dan tebal, cocok untuk kopi susu atau espresso. Kafein biji mentah sekitar 2,0 sampai 2,5 persen.\nArabica: umumnya lebih halus, fruity atau floral, cocok untuk seduh manual. Kafein biji mentah sekitar 1,0 sampai 1,5 persen.\nPengiriman ke seluruh Indonesia.",
   },
@@ -78,7 +79,7 @@ export type Konten = typeof KONTEN_BAWAAN;
 
 const WARNA = /^#[0-9a-fA-F]{6}$/;
 const ALAMAT = /^(https:\/\/|\/(?!\/))[^\s"'<>]*$/;
-const KUNCI_ALAMAT = new Set(["gambar", "peta", "url"]);
+const KUNCI_ALAMAT = new Set(["gambar", "gambarKedua", "peta", "url"]);
 
 /* Menyusun isi dari nilai tersimpan: hanya kunci yang dikenal dan bertipe sama dengan bawaan yang dipakai. */
 function susun(contoh: any, nilai: any, kunci: string): any {
